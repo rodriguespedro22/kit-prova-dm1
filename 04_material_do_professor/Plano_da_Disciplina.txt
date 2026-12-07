@@ -1,0 +1,221 @@
+﻿Plano de Atividades
+	
+
+Dados de identificação
+	Professor: Guilherme Antonio Borges
+	E-mail: guilhermeborges@ifsul.edu.br
+	Curso: Tecnologia em Sistemas para a Internet
+	Turma: TSI 4° semestre
+	Grupo: 
+	Componente curricular e carga horária:
+Desenvolvimento Mobile I 45H TOTAL/18H EAD
+	Vigência: 2026/2
+	
+
+1 - Ementa
+ 
+Introdução ao estudo dos Dispositivos Móveis Portáteis com o foco em uma plataforma de programação. Utilização de Emuladores e Padrões de programação para smartphones e tablets. Apresentação dos principais componentes de interface com o usuário. Análise dos tipos de Persistência de dados em dispositivos Móveis. Desenvolvimento de um sistema para dispositivos móveis.
+	
+
+2 - Conteúdos 
+ 
+UNIDADE I - DESENVOLVIMENTO DE APLICATIVOS PARA DISPOSITIVOS
+MÓVEIS
+1.1. Ambiente de desenvolvimento Integrado
+1.2. Componentes visuais
+1.2.1. Saída de dados
+1.2.2. Entrada de dados
+1.2.3. Multímidia
+1.2.4. Webview e link com páginas de web
+1.2.5. Leiautes
+1.2.6. Listagem de dados
+1.3. Interpretação de erros e exceções da aplicação
+
+
+UNIDADE II - PERSISTÊNCIA DE DADOS EM DISPOSITIVOS MÓVEIS
+2.1. Persistência de dados em arquivos no Aparelho
+2.2. Persistência em banco de dados dentro do Aparelho
+
+
+UNIDADE III - DESENVOLVIMENTO PRÁTICO DE UM SISTEMA PARA
+DISPOSITIVOS MÓVEIS
+3.1. Levantamento de requisitos de software de um aplicativo móvel
+3.2. Projeto de interface de um aplicativo móvel
+3.3. Projeto de arquitetura de software para um aplicativo móvel
+3.4. Projeto de persistência de dados para dispositivos móveis
+	
+
+3 - Objetivo geral
+ 
+Introduzir os alunos no universo de programação para dispositivos móveis, tendo em vista o conhecimento teórico para diferenciar as características específicas do universo da computação móvel, bem como uma base para realizar o desenvolvimento de aplicativos básicos considerando tela e armazenamento local.
+	
+
+4 - Objetivos específicos
+
+
+UNIDADE I: Estudar os conceitos de desenvolvimento Android. Compreender as principais bibliotecas, componentes de interface e recursos usados em aplicações móveis. 
+
+
+UNIDADE II: Compreender as principais bibliotecas referente a persistência de dados e a forma de como pode ser realizada a manutenção dos dados em um dispositivo móvel (arquivos, mídias, banco de dados local). 
+
+
+UNIDADE III: Exercitar a habilidade de projeto e construção de aplicações móveis, com o objetivo de analisar o entendimento global do conteúdo apresentado em outras unidades.
+	
+
+5- Metodologia
+ 
+A disciplina prevê o desenvolvimento de estratégias metodológicas e recursos didáticos adequados ao Projeto Pedagógico do Curso, ao conteúdo programático da disciplina, características dos alunos, recursos e tempo disponível. 
+
+
+Para tanto, os conteúdos serão ministrados de forma presencial e, no momento EAD, os encontros serão síncronos através de videochamadas utilizando o Google Meet ou serão disponibilizados vídeos na plataforma AVA Moodle. 
+
+
+Como forma de consolidar o conhecimento proposto no componente curricular, os estudantes serão encorajados a projetar aplicações para dispositivos móveis utilizando conceitos de programação Android. 
+
+
+Recursos e Ferramentas: Plataforma Moodle; vídeos, arquivos de leitura. Computador com ferramenta para desenvolvimento de projetos Android e um editor de textos para confecção da parte escrita dos projetos. Para a IDE recomenda-se o uso do Android Studio. Editores de texto sugeridos: Microsoft Word ou Google Docs (Google Chrome).
+
+
+Registro para uso de Aparelhos Eletrônicos Portáteis 
+Neste componente curricular, a abordagem metodológica será baseada em estratégias diversificadas, que favoreçam a participação ativa dos estudantes e o desenvolvimento de habilidades essenciais para a prática pedagógica. 
+
+
+Em situações específicas, devidamente planejadas e orientadas, poderá ser utilizada a prerrogativa prevista na Lei 15.100 e respaldada pela Pró-Reitoria de Ensino e pela Câmara de Ensino, conforme o documento norteador de implementação da referida lei, para o uso de aparelhos eletrônicos portáteis com finalidade pedagógica. Nessas ocasiões, os dispositivos serão incorporados de forma intencional ao processo de ensino, sempre com o objetivo de enriquecer a aprendizagem e ampliar as possibilidades de interação com os conteúdos.
+
+
+A comunicação com a turma será realizada via AVA Moodle, utilizando recursos tais como: mural de avisos, fórum, mensagem individual direta e feedback. Para troca de informações que exijam uma maior agilidade na comunicação, poderá ser utilizado o grupo de avisos do TSI. Os atendimentos devem ser agendados com o professor por e-mail, com antecedência mínima de 48 horas. Esse requisito se faz necessário para que o espaço de tempo possa ser organizado de acordo com a demanda e, consequentemente, para que o atendimento possa ser realizado de forma adequada. O atendimento poderá ser realizado de forma remota, por meio de ferramenta de comunicação a ser combinada com o/a estudante. No que tange os recursos didáticos, é necessário que os estudantes tenham acesso a computador equipado, minimamente, com navegador Web, ambiente de desenvolvimento Android Studio, leitor PDF e acesso às ferramentas do Google Workspace.
+	
+
+6- Adaptações pedagógicas para os estudantes com necessidades específicas
+ 
+Pretende-se manter a mesma metodologia e o mesmo conjunto de avaliações para os/as estudantes com necessidades específicas, fazendo adaptações pontuais de acordo com a especificidade de cada estudante. Adaptações mais significativas nos processos pedagógicos e no conjunto de avaliações (seja na forma, seja no peso das avaliações) serão realizadas a partir do diagnóstico e melhor entendimento sobre cada caso, mantendo sempre um trabalho próximo e contínuo com a orientação e supervisão pedagógica e com o Núcleo de Atendimento às Pessoas com Necessidades Educacionais Específicas (NAPNE).
+	
+
+7- Projetos integradores e proposta interdisciplinar
+ 
+Não há previsão de integração interdisciplinar.
+	
+
+8- Planejamento para o regime de dependência    
+* Não se aplica.
+	
+
+9- Procedimentos avaliativos
+ 
+O processo de avaliação deverá ocorrer de forma contínua e gradual por meio de ao menos dois mecanismos de avaliação. Inicialmente, será feito o uso de um trabalho que propicie o acompanhamento individualizado das atividades, onde os tópicos apresentados possam ser reproduzidos no decorrer do desenvolvimento deste trabalho. Complementando essa atividade, recomenda-se o uso de um segundo instrumento que propicie o desenvolvimento de um aplicativo em ambiente controlado na modalidade de prova para testar a capacidade do aluno de realizar as atividades sem acesso à internet. 
+
+
+Composição da Nota Final: 
+
+
+A avaliação da disciplina será dividida da seguinte forma: 
+
+
+40% – Participação e desempenho em atividades e pequenos trabalhos realizados ao longo do semestre; 
+60% – Desempenho na prova final do semestre.
+	
+
+10- Observações
+ 
+	
+
+11- Referências
+ LECHETA, Ricardo R. Google Android: aprenda a criar aplicações para dispositivos móveis com o Android SDK. 2. ed. São Paulo: Novatec, 2010. LECHETA, Ricardo R. Google Android para Tablets. Aprenda a desenvolver aplicações para o Android. São Paulo: Novatec, 2012. 
+DEITEL, Paul; DEITEL, Harvey. Java: como programar. 8. ed. São Paulo: Pearson, 2010. 
+Bibliografia complementar 
+PEREIRA, Lúcio Camilo Oliva; SILVA, Michel Lourenço da. Android para desenvolvedores. 2. ed. Rio de Janeiro: Brasport, 2012. 
+MEDNIEKS, Zigurd; et al. Programando o Android. 2. ed. São Paulo: Novatec, 2012. 
+ABLESON, W. Frank; et al. Android em ação. 3. ed. Rio de Janeiro: Elsevier, 2012. 
+ASCENCIO, Ana Fernanda G.; CAMPOS, Edilene A. V. de. Fundamentos da programação de computadores: algoritmos, pascal, C/C ++ e Java. 2. ed. São Paulo: Pearson, 2007. 
+LECHETA, Ricardo R. Android Essencial com Kotlin. 1. ed. São Paulo: Novatec, 2017. 
+STEPHEN, Samuel; STEFAN, Bocutiu. Programando com Kotlin. 1. ed. São Paulo: Novatec, 2017.
+	
+
+12 - Cronograma - Guia Didático
+	Semana 1 - Presencial - 03/08
+Assunto: Introdução à disciplina.
+* Apresentação da Disciplina 
+* Apresentação do processo de avaliação.
+* Introdução ao desenvolvimento móvel.
+	Semana 2 - Presencial - 10/08
+Assunto: Revisão dos conhecimentos de Orientação a Objetos, bem como
+introdução do ambiente de desenvolvimento.
+* Diagnóstico da turma através de entrevista.
+* Revisão das ferramentas práticas  e Introdução ao ambiente de desenvolvimento móvel.
+* Primeiros passos para criação de aplicações móveis;
+	Semana 3 - Presencial - 17/08
+* Primeiros passos para criação de aplicações móveis;
+* Criação de um projeto básico usando o Android Studio.
+* Views.
+* Buttons.
+* EditText
+* TextView
+* Manipulação de textos
+* Tipos de caixa de texto
+* Evento de Click
+* Atividade em sala de aula, validação de campos no formulário
+	Semana 4 - Presencial - 24/08
+* Assunto: UNIDADE I - Elementos de interface e sua manipulação através do Java
+* Componentes Toast e AlertDialog
+* WebView
+* CheckBox
+* Atividade guiada de construção de termo de aceite de dados
+	Semana 5 - Sábado Letivo - 29/08
+* Participação na CharqScience
+	Semana 6 - EAD - 31/08
+* Aula teórica sobre todos os Componentes View
+* Diferenças entre Android e Jet Compose
+	Semana 7 - EAD - 14/09
+* RadioButton.
+* CheckBox.
+* Spinner.
+* VideoView.
+* Interação entre activities receber a imagem da galeria
+* Atividade guiada Para Construção de Formulário 
+	Semana 8 - EAD - 21/09
+Assunto: UNIDADE I
+* Questionário teórico avaliativo
+* Listas em Android com RecyclerView - Teórico
+	Semana 9 - Presencial - 28/09
+* Listas em Android com RecyclerView
+* Adaptador e ViewHolder
+* Construção de uma lista em Android customizada
+	Semana 10 - Presencial - 05/10
+* Atividade em sala de aula
+	Semana 11 - Presencial - 19/10
+* Revisão da atividade anterior
+* Revisão sobre Ancoragem
+* Interpretação de Erros.
+	Semana 12 - Presencial - 26/10
+* Atividade prática orientada com alunos para fixar componentes de tela
+	Semana 13 - EAD - 09/11
+* Introdução a persistência de dados
+* Tipos de persistência de dados
+* Salvar e recuperar arquivos texto
+* Salvar no dispositivo local e externo
+* SharedPreferences
+* Persistência com Room
+	Semana 14 - EAD - 16/11
+Assunto: UNIDADE II
+* Salvando dados no Banco de Dados com Room
+* Atividade remota com Room
+	Semana 15 - 23/11
+Assunto: UNIDADE II e III
+* Questionário teórico avaliativo
+	Semana 16 - Presencial - 30/11
+* Revisão do conteúdo
+* Simulado da prova
+	Semana 17 - Presencial - 07/12
+* Avaliação
+	Semana 18 - Presencial - 14/12
+* Revisão para Reavaliação
+	Semana 19 - Presencial - 21/12
+* Reavaliação
+	Semana 20 
+* * A combinar, não foi marcada no calendário acadêmico
+	
+
+Guilherme Antonio Borges
+
+
+28/07/2026 18:38:18

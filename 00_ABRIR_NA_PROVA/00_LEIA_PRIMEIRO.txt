@@ -1,0 +1,31 @@
+KIT PARA A PROVA - DESENVOLVIMENTO MOBILE I (Android / Java)
+=============================================================
+
+ANTES DAS 19:30 (ainda com internet):
+  1. Extraia este kit numa pasta SEM acentos e SEM espacos (ex.: C:\prova).
+  2. Baixe tambem o codigo inicial da prova no Moodle (Semana 17).
+     Uma copia ja esta aqui em 01_codigo_inicial_prova.
+  3. Android Studio > File > Open > pasta ModeloProvaDM1 > Trust Project.
+     ESPERE o Gradle Sync terminar (ele precisa de internet na 1a vez!).
+  4. Abra tambem 02_PROJETO_RESOLVIDO_MODELO (File > Open > New Window) e deixe sincronizar.
+  5. Rode o app uma vez no emulador (botao verde Run).
+     Sem emulador? Device Manager > Create Virtual Device (baixe a imagem com internet).
+  6. Se o Gradle reclamar de JDK: Settings > Build Tools > Gradle > Gradle JDK = 17 ou 21.
+
+O QUE TEM AQUI:
+  GUIA_PROVA_DM1.pdf / .html  -> GUIA COMPLETO (comece pela Secao 4 - Receita)
+  01_codigo_inicial_prova     -> codigo inicial liberado pelo professor (igual ao dos simulados)
+  02_PROJETO_RESOLVIDO_MODELO -> projeto com TUDO pronto (classe Flor): lista, filtro, Toast,
+                                 cadastro com Spinner, tela de exibicao verde/vermelho,
+                                 perfil do usuario, lembrar login, sair. Compila sem erros.
+                                 Na prova: troque a classe Flor pela classe pedida.
+  03_gabaritos_e_codigos_das_aulas -> gabaritos OFICIAIS do professor (simulado 1 e 2,
+                                 exercicio RecyclerView) e codigos das aulas (Room,
+                                 AlertDialog, WebView, CheckBox, RadioButton, Spinner, imagem).
+  04_material_do_professor    -> apostila (PDF + TXT para Ctrl+F), slides, simulados, roteiros.
+
+LEMBRETES:
+  - O layout inicial da Inicial Logada NAO tem o botao btFiltrar, mas o Java usa.
+    Sem criar o botao, o app FECHA. Crie um Button com id btFiltrar.
+  - Ancore TODAS as Views (constraint horizontal e vertical).
+  - Entrega: File > Export > Export to Zip File > tarefa "Entrega da prova" (ate 21:15).

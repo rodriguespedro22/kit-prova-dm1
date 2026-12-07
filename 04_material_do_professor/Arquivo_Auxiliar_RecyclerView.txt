@@ -1,0 +1,173 @@
+﻿Arquivo modelo_de_linha_categoria.xml
+
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+   xmlns:app="http://schemas.android.com/apk/res-auto"
+   android:id="@+id/cardView"
+   android:layout_width="wrap_content"
+   android:layout_height="wrap_content"
+   android:layout_marginStart="8dp"
+   android:layout_marginLeft="8dp"
+   android:layout_marginTop="8dp"
+   android:layout_marginEnd="8dp"
+   app:cardCornerRadius="15dp"
+   app:contentPadding="8dp"
+   app:layout_marginBaseline="8dp">
+
+
+   <TextView
+       android:id="@+id/textViewCat"
+       android:layout_width="wrap_content"
+       android:layout_height="wrap_content"
+       android:text="TextView" />
+</androidx.cardview.widget.CardView>
+
+
+
+
+Java ModeloDeLinhaCategoria
+
+
+import android.view.View;
+import android.widget.TextView;
+
+
+import androidx.annotation.NonNull;
+import androidx.cardview.widget.CardView;
+import androidx.recyclerview.widget.RecyclerView;
+
+
+public class ModeloDeLinhaCategoria extends RecyclerView.ViewHolder {
+   public TextView tvCategoria;
+   public CardView cvCaixa;
+   public int layout;
+  
+   public ModeloDeLinhaCategoria(@NonNull View itemView) {
+       super(itemView);
+       tvCategoria = itemView.findViewById(R.id.textViewCat);
+       cvCaixa = itemView.findViewById(R.id.cardView);
+       layout = R.layout.modelo_de_linha_categoria;
+   }
+}
+
+
+
+
+Adaptador
+
+
+
+
+import android.graphics.Color;
+import android.view.LayoutInflater;
+import android.view.ViewGroup;
+
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+
+import java.util.ArrayList;
+
+
+public class AdaptadorCategorias extends RecyclerView.Adapter<ModeloDeLinhaCategoria> {
+  
+   public ArrayList<String> dados;
+   public AdaptadorCategorias(){
+       dados=new ArrayList<>();
+   }
+  
+   @NonNull
+   @Override
+   public ModeloDeLinhaCategoria onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+       ModeloDeLinhaCategoria holder = new ModeloDeLinhaCategoria(
+               LayoutInflater.from(parent.getContext())
+                       .inflate(R.layout.modelo_de_linha_categoria,parent)
+       );
+       return holder;
+   }
+
+
+   @Override
+   public void onBindViewHolder(@NonNull ModeloDeLinhaCategoria holder, int position) {
+       String dado = dados.get(position);
+       holder.tvCategoria.setText(dado);
+       holder.cvCaixa.setCardBackgroundColor(Color.parseColor("#666666"));
+   }
+
+
+   @Override
+   public int getItemCount() {
+       return dados.size();
+   }
+}
+
+
+
+
+Activity
+
+
+package br.edu.ifsul.dmi.appbsicatsidm1;
+
+
+import android.os.Bundle;
+
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+
+public class MainActivityInicial extends AppCompatActivity {
+
+
+   // componentes para o RecyclerView de Categorias
+   public RecyclerView rvCategorias;
+   public AdaptadorCategorias adaptadorCategorias;
+  
+   @Override
+   protected void onCreate(Bundle savedInstanceState) {
+       super.onCreate(savedInstanceState);
+       EdgeToEdge.enable(this);
+       setContentView(R.layout.activity_main_inicial);
+       ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+           Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+           v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+           return insets;
+       });
+       // para Recyclerview de categorias
+       rvCategorias = findViewById(R.id.recyclerView);
+       rvCategorias.setLayoutManager(new LinearLayoutManager(getApplicationContext(),
+               LinearLayoutManager.HORIZONTAL, false));
+       adaptadorCategorias = new AdaptadorCategorias();
+       adaptadorCategorias.dados.addAll(Categorias.getAll());
+       rvCategorias.setAdapter(adaptadorCategorias);
+   }
+}
+
+
+
+
+—
+
+
+
+
+
+
+public void abrirInicial(View v){
+   Intent it = new Intent(getApplicationContext(),MainActivityInicial.class);
+   startActivity(it);
+   // Remember-me (lembrar senha)
+   SharedPreferences p = getSharedPreferences("sessao",MODE_PRIVATE);
+   p.edit().putBoolean("logado",true);
+   p.edit().commit();
+}

@@ -1,0 +1,280 @@
+﻿Roteiro Da Aula 05/10
+
+
+* Correção de bug e erro. Demonstração com bug do código atual.
+* SharedPreferences e função Remember-me (Lembre-me o login).
+* Finalização da tela com segundo RecyclerView.
+* Avaliação com exercício prático valendo nota.
+
+
+
+
+SharedPreferences
+
+
+// Remember-me (lembrar senha) - salvar
+SharedPreferences p = getSharedPreferences("sessao",MODE_PRIVATE);
+SharedPreferences.Editor editor = p.edit();
+editor.putBoolean("logado",true);
+editor.apply();
+
+
+
+
+Alteração na MainActivity
+
+
+Segundo RecyclerView.
+
+
+Figma base: link.
+Imagem de representação:
+  
+
+
+
+
+
+Modelo de linha
+
+
+        Criar um arquivo via Layout Resource File: modelo_de_linha_convite_inicial
+
+
+Editar o arquivo e adicionar o conteúdo abaixo.
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+   xmlns:app="http://schemas.android.com/apk/res-auto"
+   xmlns:tools="http://schemas.android.com/tools"
+   android:layout_width="match_parent"
+   android:layout_height="wrap_content">
+
+
+   <TextView
+       android:id="@+id/textViewDestinatario"
+       android:layout_width="0dp"
+       android:layout_height="wrap_content"
+       android:layout_marginStart="16dp"
+       android:layout_marginTop="16dp"
+       android:layout_marginEnd="16dp"
+       android:text="TextView"
+       android:textSize="16sp"
+       android:textStyle="bold"
+       app:layout_constraintEnd_toEndOf="parent"
+       app:layout_constraintStart_toStartOf="parent"
+       app:layout_constraintTop_toTopOf="parent" />
+
+
+   <TextView
+       android:id="@+id/textViewData"
+       android:layout_width="0dp"
+       android:layout_height="wrap_content"
+       android:layout_marginEnd="16dp"
+       android:layout_marginBottom="16dp"
+       android:text="TextView"
+       app:layout_constraintBottom_toBottomOf="parent"
+       app:layout_constraintEnd_toEndOf="parent"
+       app:layout_constraintStart_toStartOf="@+id/textViewDestinatario"
+       app:layout_constraintTop_toBottomOf="@+id/textViewDestinatario" />
+</androidx.constraintlayout.widget.ConstraintLayout>
+	
+
+
+
+Modelo de linha (classe)
+
+
+        Criar uma classe: ModeloDeLinhaConvitesPaginaInicial
+
+
+        Copiar o código abaixo e substituir o conteúdo da classe (depois do package).
+
+
+
+
+import android.view.View;
+import android.widget.TextView;
+
+
+import androidx.annotation.NonNull;
+import androidx.cardview.widget.CardView;
+import androidx.recyclerview.widget.RecyclerView;
+
+
+public class ModeloDeLinhaConvitesPaginaInicial extends RecyclerView.ViewHolder {
+
+
+   public TextView tvDestinatario;
+   public TextView tvData;
+   // Layout relacionado
+   public static int layout = R.layout.modelo_de_linha_categoria;
+
+
+   public ModeloDeLinhaConvitesPaginaInicial(@NonNull View itemView) {
+       super(itemView);
+       tvDestinatario = itemView.findViewById(R.id.textViewDestinatario);
+       tvData = itemView.findViewById(R.id.textViewData);
+   }
+}
+	
+
+
+
+        Classe Convite
+
+
+                Criar classe: Convite
+                Copiar conteúdo abaixo para a classe.
+
+
+
+
+public class Convite {
+   public Integer id;// id
+   public String destinatario;// destinatario
+   public String data;// data
+   public String texto;// texto
+   public String categoria;// categoria
+   public String imagem;// imagem
+}
+	
+
+
+
+Adaptador
+
+
+        Criar uma classe: AdaptadorConvitesInicial.
+
+
+        Vamos criar juntos o adaptador.
+
+
+
+
+
+
+Dados de exemplo para o RecyclerView na MainActivityInicial.
+
+
+        Copiar a função abaixo.
+
+
+private ArrayList<Convite> convites;
+
+
+public ArrayList<Convite> carregaConvites(){
+   convites = new ArrayList<>();
+
+
+   Convite c1 = new Convite();
+   c1.id = 1;
+   c1.categoria = Categorias.CAT_ANIVERSARIO;
+   c1.data = "23/11/2027";
+   c1.texto = "Te convido para esse X :-)";
+   c1.destinatario = "Adelson Ribeiro";
+   convites.add(c1);
+
+
+   c1 = new Convite();
+   c1.id = 2;
+   c1.categoria = Categorias.CAT_FESTA;
+   c1.data = "02/01/2027";
+   c1.texto = "Te convido para esse X :-)";
+   c1.destinatario = "Joelson Borba";
+   convites.add(c1);
+
+
+   c1 = new Convite();
+   c1.id = 3;
+   c1.categoria = Categorias.CAT_CONGRESSO;
+   c1.data = "02/10/2028";
+   c1.texto = "Te convido para esse X :-)";
+   c1.destinatario = "João Furtato";
+   convites.add(c1);
+
+
+   c1 = new Convite();
+   c1.id = 4;
+   c1.categoria = Categorias.CAT_CASAMENTO;
+   c1.data = "02/12/2026";
+   c1.texto = "Te convido para esse X :-)";
+   c1.destinatario = "Rayane Borba";
+   convites.add(c1);
+  
+   return convites;
+}
+	
+
+
+
+        Vamos criar as funções restantes juntos.
+
+
+
+
+Filtro com busca.
+
+
+                Fazer função.
+
+
+        Filtro de categoria
+
+
+                Fazer função de click.
+
+
+
+
+Exercício prático: link.
+
+
+
+
+
+
+
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+
+import java.util.ArrayList;
+
+
+public class AdaptadorConvitesInicial extends RecyclerView.Adapter<ModeloDeLinhaConvitesPaginaInicial> {
+   public ArrayList<Convite> dados;
+   public AdaptadorConvitesInicial(){
+       dados = new ArrayList<>();
+   }
+   @NonNull
+   @Override
+   public ModeloDeLinhaConvitesPaginaInicial onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+       View view = LayoutInflater.from(parent.getContext()).inflate(ModeloDeLinhaConvitesPaginaInicial.layout,parent,false);
+       ModeloDeLinhaConvitesPaginaInicial holder = new ModeloDeLinhaConvitesPaginaInicial(view);
+       return holder;
+   }
+
+
+   @Override
+   public void onBindViewHolder(@NonNull ModeloDeLinhaConvitesPaginaInicial holder, int position) {
+       // dado atual
+       Convite c = dados.get(position);
+       holder.tvDestinatario.setText(c.destinatario);
+       holder.tvData.setText(c.data);
+   }
+
+
+   @Override
+   public int getItemCount() {
+       return dados.size();
+   }
+}

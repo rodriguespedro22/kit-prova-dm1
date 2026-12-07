@@ -1,0 +1,202 @@
+EXTRAS QUE PODEM CAIR (copiar e colar)
+=============================================
+
+
+### 6.1 Toast, setError, Log
+Toast.makeText(getApplicationContext(), "Mensagem", Toast.LENGTH_SHORT).show(); // ou LENGTH_LONG
+// dentro do Adapter use v.getContext() no lugar de getApplicationContext()
+
+etNome.setError("Campo obrigatório");   // aviso vermelho no EditText
+etNome.requestFocus();                  // coloca o cursor no campo
+
+Log.d("TESTE", "valor = " + nome);      // aparece no Logcat (filtre por TESTE)
+
+
+### 6.2 Abrir outra tela, voltar, mandar um objeto inteiro
+// abrir
+Intent it = new Intent(getApplicationContext(), OutraActivity.class);
+it.putExtra("nome", nome);            // mandar dados (String, int, boolean...)
+startActivity(it);
+
+// receber (na OutraActivity)
+String nome = getIntent().getStringExtra("nome");
+int idade   = getIntent().getIntExtra("idade", 0);   // 0 = valor padrão
+
+// voltar para a tela anterior (fecha a atual)
+finish();
+
+// mandar o OBJETO inteiro (a classe precisa ter "implements Serializable")
+it.putExtra("flor", flor);
+Flor f = (Flor) getIntent().getSerializableExtra("flor");
+
+
+### 6.3 Evento de click: 2 formas
+// Forma 1: no XML do botão ->  android:onClick="Salvar"
+public void Salvar(View v) { ... }      // método public, void, com parâmetro View
+
+// Forma 2: no Java
+btSalvar.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) { ... }
+});
+
+
+### 6.4 Spinner com lista de String (alternativa usada em aula)
+ArrayList<String> dadosSpinner = new ArrayList<>();
+dadosSpinner.add("Selecione");
+dadosSpinner.add("Aniversário");
+dadosSpinner.add("Casamento");
+ArrayAdapter<String> adaptador = new ArrayAdapter<>(getApplicationContext(),
+        android.R.layout.simple_list_item_1);
+adaptador.addAll(dadosSpinner);
+spCategoria.setAdapter(adaptador);
+
+String escolhido = spCategoria.getSelectedItem().toString();
+int posicao      = spCategoria.getSelectedItemPosition();   // 0 = "Selecione"
+
+
+### 6.5 RadioButton / RadioGroup
+<RadioGroup android:id="@+id/radioGroup" ... >
+    <RadioButton android:id="@+id/rbPublico" android:text="Público" android:checked="true" ... />
+    <RadioButton android:id="@+id/rbPrivado" android:text="Privado" ... />
+</RadioGroup>
+
+RadioGroup rgVisibilidade = findViewById(R.id.radioGroup);
+String opcao = "Público";
+if (rgVisibilidade.getCheckedRadioButtonId() == R.id.rbPrivado) {
+    opcao = "Privado";
+}
+
+
+### 6.6 CheckBox (ex.: aceitar termos habilita o botão)
+btAceitar.setEnabled(false);
+chAceitar.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+    @Override
+    public void onCheckedChanged(@NonNull CompoundButton buttonView, boolean isChecked) {
+        btAceitar.setEnabled(isChecked);
+    }
+});
+boolean marcado = chAceitar.isChecked();
+
+
+### 6.7 AlertDialog (confirmar exclusão)
+AlertDialog.Builder builder = new AlertDialog.Builder(MainActivityEditarUsuario.this); // NomeDaActivity.this !
+builder.setTitle("Exclusão de registro");
+builder.setMessage("Você realmente deseja excluir esse registro?");
+builder.setNegativeButton("Não", null);
+builder.setPositiveButton("Sim", new DialogInterface.OnClickListener() {
+    @Override
+    public void onClick(DialogInterface dialog, int which) {
+        Toast.makeText(getApplicationContext(), "Excluído!", Toast.LENGTH_LONG).show();
+    }
+});
+builder.show();
+// import androidx.appcompat.app.AlertDialog;  e  import android.content.DialogInterface;
+
+
+### 6.8 WebView (exibir um HTML local)
+// arquivo em app/src/main/assets/index.html  (New → Folder → Assets Folder)
+WebView wvTermo = findViewById(R.id.webviewTermo);
+wvTermo.loadUrl("file:///android_asset/index.html");
+// página da internet: wvTermo.loadUrl("https://...") + no Manifest:
+// <uses-permission android:name="android.permission.INTERNET" />
+
+
+### 6.9 Validação de senha igual a "repetir senha"
+if (!senha.equals(confirmarSenha)) {          // String compara com equals, NUNCA com ==
+    etSenha.setError("Senha e confirmação não conferem");
+    etConfirmar.setError("Senha e confirmação não conferem");
+    return;
+}
+
+
+### 6.10 Classe com constantes (categorias) — padrão das aulas
+public class Categorias {
+    public static final String ANIVERSARIO = "Aniversário";
+    public static final String CASAMENTO = "Casamento";
+    public static ArrayList<String> getCategorias() {
+        ArrayList<String> dados = new ArrayList<>();
+        dados.add(ANIVERSARIO);
+        dados.add(CASAMENTO);
+        return dados;
+    }
+}
+
+
+### 6.11 Cor da View conforme a categoria (exercício do RecyclerView)
+// no onBindViewHolder
+if (c.categoria.equals("Aniversário")) {
+    holder.vCor.setBackgroundColor(Color.RED);
+} else if (c.categoria.equals("Casamento")) {
+    holder.vCor.setBackgroundColor(Color.YELLOW);
+} else {
+    holder.vCor.setBackgroundColor(Color.GRAY);
+}
+// cor personalizada: Color.parseColor("#53B175")
+
+
+### 6.12 RecyclerView horizontal
+rv.setLayoutManager(new LinearLayoutManager(getApplicationContext(),
+        LinearLayoutManager.HORIZONTAL, false));
+
+
+### 6.13 Room (banco de dados) — só se pedirem persistência
+1) Em app/build.gradle.kts, dentro de dependencies { }, depois Sync (precisa de internet!):
+val room_version = "2.8.5"
+implementation("androidx.room:room-runtime:$room_version")
+annotationProcessor("androidx.room:room-compiler:$room_version")
+2) Entidade, DAO e Base:
+@Entity
+public class Convite {
+    @PrimaryKey(autoGenerate = true)
+    public Integer id;
+    public String destinatario;
+    public String categoria;
+}
+
+@Dao
+public interface ConviteDAO {
+    @Query("SELECT * FROM convite ORDER BY destinatario ASC")
+    List<Convite> listarTodos();
+    @Query("SELECT * FROM convite WHERE destinatario LIKE :filtroNome")
+    List<Convite> listarTodosPorNome(String filtroNome);   // passe "%" + texto + "%"
+    @Insert  long inserir(Convite convite);
+    @Update  void atualizar(Convite convite);
+    @Delete  void excluir(Convite convite);
+}
+
+@Database(entities = {Convite.class}, version = 1, exportSchema = false)
+public abstract class BaseDeDadosDaApp extends RoomDatabase {
+    public abstract ConviteDAO conviteDao();
+}
+3) Usar na Activity:
+BaseDeDadosDaApp db = Room.databaseBuilder(getApplicationContext(),
+        BaseDeDadosDaApp.class, "aula_android").allowMainThreadQueries().build();
+ConviteDAO dao = db.conviteDao();
+dao.inserir(convite);
+adaptador.dados.clear();
+adaptador.dados.addAll(dao.listarTodos());
+adaptador.notifyDataSetChanged();
+
+
+### 6.14 Carregar imagem da galeria (aula da semana 6)
+private ActivityResultLauncher<Intent> tratadorDeResposta;
+// no onCreate:
+tratadorDeResposta = registerForActivityResult(
+    new ActivityResultContracts.StartActivityForResult(),
+    new ActivityResultCallback<ActivityResult>() {
+        @Override
+        public void onActivityResult(ActivityResult result) {
+            if (result.getResultCode() == RESULT_OK) {
+                Uri uri = result.getData().getData();
+                ivImagem.setImageURI(uri);
+            }
+        }
+    });
+ivImagem.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent it = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        tratadorDeResposta.launch(it);
+    }
+});

@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Guia da Prova - Desenvolvimento Mobile I</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d1d1f; }
+  h1 { font-size: 22pt; margin: 0 0 4px; color: #1b5e20; }
+  h2 { font-size: 15pt; color: #fff; background: #2e7d32; padding: 6px 10px; border-radius: 4px; margin: 22px 0 10px; page-break-after: avoid; }
+  h3 { font-size: 12pt; color: #1b5e20; border-bottom: 2px solid #a5d6a7; padding-bottom: 2px; margin: 16px 0 6px; page-break-after: avoid; }
+  h4 { font-size: 10.5pt; margin: 10px 0 4px; page-break-after: avoid; }
+  pre { background: #f6f8fa; border: 1px solid #d0d7de; border-left: 4px solid #43a047; border-radius: 4px; padding: 8px 10px; font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; line-height: 1.35; white-space: pre-wrap; word-break: break-word; }
+  code { font-family: Consolas, monospace; background: #eef3ee; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
+  pre code { background: none; padding: 0; }
+  .box { border-radius: 6px; padding: 8px 12px; margin: 10px 0; page-break-inside: avoid; }
+  .alerta { background: #fff3e0; border: 1px solid #ffb74d; }
+  .dica { background: #e8f5e9; border: 1px solid #81c784; }
+  .erro { background: #ffebee; border: 1px solid #e57373; }
+  .info { background: #e3f2fd; border: 1px solid #64b5f6; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9.5pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #c8d6c8; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #e8f5e9; }
+  .capa { text-align: center; padding-top: 60px; page-break-after: always; }
+  .capa p { font-size: 12pt; }
+  .toc li { margin: 2px 0; }
+  .passo { counter-increment: passo; }
+  ol li, ul li { margin: 2px 0; }
+  .quebra { page-break-before: always; }
+  .k { display: inline-block; border: 1px solid #999; border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; font-size: 8.5pt; background: #fafafa; font-family: Consolas, monospace; }
+</style>
+</head>
+<body>
+
+<div class="capa">
+  <h1>Guia de Prova<br>Desenvolvimento Mobile I (Android/Java)</h1>
+  <p>IFSul · TSI · Prof. Guilherme Borges · Prova 07/12 (19:30 – 21:15)</p>
+  <p style="margin-top:30px">Feito a partir do Moodle da disciplina, da apostila, dos slides,<br>dos simulados 1 e 2, dos gabaritos do professor e do <b>código inicial da prova</b>.</p>
+  <div class="box dica" style="text-align:left; max-width: 560px; margin: 40px auto;">
+    <b>Como usar este guia na prova</b>
+    <ol>
+      <li>Leia a <b>Seção 1</b> (checklist dos 30 minutos) ANTES da internet cair.</li>
+      <li>Ao receber o enunciado, vá para a <b>Seção 4 – Receita</b> e siga os passos na ordem.</li>
+      <li>Copie o código das <b>Seções 5 e 6</b> (ou dos arquivos do kit) e troque <code>Flor</code> pela classe da prova.</li>
+      <li>Deu erro? <b>Seção 8 – Erros comuns</b>.</li>
+    </ol>
+  </div>
+</div>
+
+<h2>Sumário</h2>
+<ol class="toc">
+  <li>Checklist dos 30 minutos (antes da internet cair)</li>
+  <li>O que a prova deve pedir (padrão dos simulados) e como é avaliada</li>
+  <li>Android Studio do zero: abrir, navegar, criar arquivos, layout, rodar, exportar</li>
+  <li>RECEITA passo a passo para a prova (qualquer classe)</li>
+  <li>Código completo, peça por peça (copiar e colar)</li>
+  <li>Outros conteúdos que podem cair (RadioButton, CheckBox, AlertDialog, WebView, Room…)</li>
+  <li>Layouts: como ancorar (ConstraintLayout) e estilizar</li>
+  <li>Erros comuns e como resolver</li>
+  <li>Teoria rápida (conceitos)</li>
+</ol>
+
+<!-- ================================================================== -->
+<h2>1. Checklist dos 30 minutos (antes da internet cair)</h2>
+<div class="box alerta">
+  <b>A internet é cortada no início da prova (19:30).</b> Tudo que você precisar tem que estar no computador antes disso.
+</div>
+<ol>
+  <li><b>Baixe o kit</b> (o .zip do seu GitHub) e extraia numa pasta <b>sem acentos e sem espaços</b>, por exemplo <code>C:\prova</code>.</li>
+  <li><b>Baixe o código inicial da prova</b> no Moodle (Semana 17 → "Código-fonte inicial da prova"). Ele também já está no kit, em <code>01_codigo_inicial_prova</code>. Hoje ele é idêntico ao dos simulados, mas baixe de novo caso o professor tenha atualizado.</li>
+  <li>Abra o Android Studio → <b>File → Open</b> → selecione a pasta <code>ModeloProvaDM1</code> (a que tem <code>settings.gradle.kts</code>) → <b>Trust Project</b>.</li>
+  <li><b>Espere o Gradle Sync terminar</b> (barra inferior). <b>Ele precisa de internet</b> na primeira vez para baixar dependências. Faça isso ANTES das 19:30!</li>
+  <li>Abra também o <code>02_PROJETO_RESOLVIDO_MODELO</code> (File → Open → <i>New Window</i>) e deixe sincronizar. Assim você tem o modelo pronto ao lado.</li>
+  <li>Rode o app uma vez (botão ▶ verde) para garantir que o emulador funciona. Se não houver emulador: <b>Device Manager → Create Virtual Device</b> (Pixel, API 34/35) e baixe a imagem <b>agora</b>, com internet.</li>
+  <li>Deixe abertos: este PDF, a apostila (<code>04_material_do_professor</code>) e o vídeo do gabarito, se quiser (links abaixo).</li>
+</ol>
+<table>
+<tr><th>Material extra (online, abrir antes das 19:30)</th><th>Link</th></tr>
+<tr><td>Vídeo do gabarito Simulado 1</td><td>https://youtu.be/fDRIYACc4Oc</td></tr>
+<tr><td>Vídeo do gabarito Simulado 2 (mais parecido com a prova)</td><td>https://youtu.be/IhkYBJ1YWAk</td></tr>
+<tr><td>Moodle da disciplina</td><td>https://apnp.ifsul.edu.br/course/view.php?id=40595</td></tr>
+</table>
+
+<!-- ================================================================== -->
+<h2>2. O que a prova deve pedir e como é avaliada</h2>
+<p>Os dois simulados usaram <b>exatamente o mesmo código inicial</b> que foi liberado para a prova (app "Modelo De Prova" com Tela inicial, Login e Inicial Logado). A prova vai ser muito parecida, provavelmente com <b>outra classe</b> (outros atributos, outro Spinner).</p>
+
+<table>
+<tr><th>Requisito (apareceu nos simulados)</th><th>Sim. 1</th><th>Sim. 2</th><th>Onde está neste guia</th></tr>
+<tr><td>Lista (RecyclerView) na Inicial Logada usando a classe</td><td>✔</td><td>✔</td><td>5.2 – 5.5</td></tr>
+<tr><td>Filtro pela descrição/nome</td><td>✔</td><td>✔</td><td>5.5</td></tr>
+<tr><td>Linha mostra ≥ 2 informações da classe</td><td>✔</td><td>✔</td><td>5.2 / 5.4</td></tr>
+<tr><td>≥ 4 objetos de exemplo</td><td>✔</td><td>✔</td><td>5.5</td></tr>
+<tr><td>Click no item → Toast com uma informação</td><td></td><td>✔</td><td>5.4</td></tr>
+<tr><td>Tela de cadastro (com Spinner para um atributo)</td><td>✔</td><td>✔</td><td>5.6</td></tr>
+<tr><td>Todos os campos obrigatórios (setError) e voltar à lista</td><td>✔</td><td></td><td>5.6 (bloco de validação)</td></tr>
+<tr><td>Salvar → enviar dados (Intent) para outra tela que exibe em TextView</td><td></td><td>✔</td><td>5.6 + 5.7</td></tr>
+<tr><td>View verde/vermelha (todos preenchidos ou não)</td><td></td><td>✔</td><td>5.7</td></tr>
+<tr><td>Botão voltar para a lista</td><td></td><td>✔</td><td>5.7</td></tr>
+<tr><td>Tela de perfil: exibir e editar e-mail e senha do login</td><td>✔</td><td></td><td>5.9</td></tr>
+<tr><td>Após login, sempre abrir na Inicial Logada até sair (lembrar login)</td><td></td><td>✔</td><td>5.8</td></tr>
+<tr><td>Sair (deslogar) apagando tudo que foi armazenado</td><td>✔</td><td>✔</td><td>5.8</td></tr>
+</table>
+
+<h3>Critérios de avaliação (do enunciado)</h3>
+<ul>
+  <li><b>Funcionamento:</b> o app abre? as telas abrem? as funções pedidas funcionam? → <b>Teste tudo no emulador.</b> App que fecha sozinho perde muito ponto.</li>
+  <li><b>Qualidade do layout:</b> layout <b>ancorado</b> (todas as Views com constraints horizontal e vertical) e componentes corretos (Spinner onde pede Spinner, TextView onde pede TextView…).</li>
+  <li><b>Qualidade do código:</b> organizado (classe do objeto, adaptador e modelo de linha separados), nomes claros e APIs usadas do jeito certo.</li>
+</ul>
+
+<h3>Como entregar</h3>
+<div class="box alerta">
+<b>File → Export → Export to Zip File…</b> → salve → envie o .zip na tarefa "Entrega da prova" do Moodle (vence às 21:15).<br>
+O enunciado do simulado fala em <i>Manage IDE Settings → Export</i>, mas isso exporta as <u>configurações da IDE</u>, não o seu código. O certo é <b>File → Export → Export to Zip File</b>. Na dúvida, compacte a pasta do projeto inteira pelo Windows (botão direito → Compactar).
+</div>
+<p>Consulta ao professor: você tem direito a <b>um único auxílio pontual</b> com uma exceção (erro) que não conseguir resolver. Guarde para um crash que você não entende.</p>
+
+<!-- ================================================================== -->
+<h2 class="quebra">3. Android Studio do zero</h2>
+
+<h3>3.1 Abrir o projeto da prova</h3>
+<ol>
+  <li>Extraia o .zip. Caminho <b>sem acentos/espaços</b> (acento no caminho quebra o build).</li>
+  <li>Android Studio → <b>File → Open</b> → escolha a pasta que contém <code>settings.gradle.kts</code> → OK → <b>Trust Project</b>.</li>
+  <li>Espere o <b>Gradle Sync</b> (barra de progresso no rodapé). Erro de sync? Veja a Seção 8.</li>
+  <li>No painel da esquerda, selecione a visão <b>Android</b> (lista no topo do painel "Project").</li>
+</ol>
+
+<h3>3.2 Onde fica cada coisa (visão "Android")</h3>
+<table>
+<tr><th>Pasta / arquivo</th><th>Para que serve</th></tr>
+<tr><td><code>app/manifests/AndroidManifest.xml</code></td><td>Lista todas as telas (Activities) do app e define qual abre primeiro (a que tem o <code>intent-filter</code> MAIN/LAUNCHER). <b>Toda Activity precisa estar aqui.</b></td></tr>
+<tr><td><code>app/java/com.example.modeloprovadm1/</code></td><td>Código Java: Activities, classe do objeto, Adaptador, ModeloDeLinha.</td></tr>
+<tr><td><code>app/res/layout/</code></td><td>Telas em XML (<code>activity_main_xxx.xml</code>) e modelo de linha (<code>modelo_de_linha.xml</code>).</td></tr>
+<tr><td><code>app/res/drawable/</code></td><td>Imagens e ícones (vetores XML, png).</td></tr>
+<tr><td><code>app/res/values/</code></td><td><code>strings.xml</code> (textos), <code>colors.xml</code> (cores), <code>themes.xml</code> (tema/estilo).</td></tr>
+<tr><td><code>Gradle Scripts/build.gradle.kts (Module :app)</code></td><td>Dependências (bibliotecas). Só mexa se precisar do Room.</td></tr>
+</table>
+
+<h3>3.3 Criar arquivos (o mais usado na prova)</h3>
+<table>
+<tr><th>Quero criar…</th><th>Como</th></tr>
+<tr><td><b>Nova tela</b> (Activity + layout)</td><td>Botão direito no pacote <code>com.example.modeloprovadm1</code> → <b>New → Activity → Empty Views Activity</b> → nome ex. <code>MainActivityCadastrarObjeto</code> → Language <b>Java</b> → Finish.<br>Cria o .java, o XML do layout e <b>já registra no Manifest</b>.<br><b>Não</b> use "Empty Activity" (essa é Compose/Kotlin).</td></tr>
+<tr><td><b>Classe Java</b> (objeto, adaptador, modelo de linha)</td><td>Botão direito no pacote → <b>New → Java Class</b> → digite o nome → Enter.</td></tr>
+<tr><td><b>Modelo de linha</b> (XML da linha da lista)</td><td>Botão direito em <code>res/layout</code> → <b>New → Layout Resource File</b> → nome <code>modelo_de_linha</code> (minúsculas, sem espaço) → Root element: <code>androidx.constraintlayout.widget.ConstraintLayout</code>. Depois mude a altura da raiz para <code>wrap_content</code>.</td></tr>
+<tr><td>Ícone</td><td>Botão direito em <code>res/drawable</code> → <b>New → Vector Asset</b> → Clip art → escolha.</td></tr>
+</table>
+
+<h3>3.4 Editor de layout (XML)</h3>
+<ul>
+  <li>No topo direito do XML: <b>Code</b> (só texto) · <b>Split</b> (texto + preview) · <b>Design</b> (arrastar e soltar). Use <b>Split</b>.</li>
+  <li><b>Palette</b> (esquerda): arraste TextView, Button, EditText (Plain Text, Number, E-mail, Password), Spinner, RecyclerView, CheckBox, RadioGroup…</li>
+  <li><b>Component Tree</b>: hierarquia das Views. Um <b>⚠ ou ❗ vermelho</b> ao lado de uma View = <b>sem constraint</b>, ou seja, não ancorada (perde ponto!).</li>
+  <li><b>Attributes</b> (direita): <code>id</code>, <code>text</code>, <code>hint</code>, <code>inputType</code>, <code>layout_width/height</code>, <code>onClick</code>, cor (<code>backgroundTint</code>), tamanho do texto…</li>
+  <li><b>Ancorar</b>: no modo Design, arraste a bolinha de cada lado da View até a borda da tela ou até outra View. Ou use o botão <b>"Infer Constraints"</b> (varinha mágica) e depois confira.</li>
+  <li><b>Sempre dê um <code>id</code> com nome bom</b> (<code>etNome</code>, <code>btSalvar</code>, <code>tvCor</code>). É por ele que o Java encontra a View.</li>
+</ul>
+
+<h3>3.5 Rodar e ver erros</h3>
+<ul>
+  <li>Escolha o dispositivo na barra superior e clique em <b>▶ Run</b> (<span class="k">Shift+F10</span>).</li>
+  <li>Sem emulador? <b>Device Manager</b> (ícone de celular na lateral direita) → <b>+ / Create Virtual Device</b> → Pixel → imagem do sistema (precisa baixar com internet!).</li>
+  <li><b>O app fechou sozinho?</b> Abra o <b>Logcat</b> (aba inferior), filtre por <b>Error</b> e procure <code>FATAL EXCEPTION</code>. A linha <code>Caused by: ...</code> e a primeira linha com <code>com.example.modeloprovadm1</code> mostram o arquivo e a linha do erro (é clicável).</li>
+  <li>Erro de compilação aparece na aba <b>Build</b> (texto vermelho, clicável).</li>
+</ul>
+
+<h3>3.6 Atalhos que salvam tempo</h3>
+<table>
+<tr><td><span class="k">Alt+Enter</span></td><td>Corrige o erro sob o cursor: <b>importa a classe</b> (ex.: Toast, Intent), cria o método etc.</td></tr>
+<tr><td><span class="k">Ctrl+Space</span></td><td>Autocompletar.</td></tr>
+<tr><td><span class="k">Ctrl+Alt+L</span></td><td>Formatar (indentar) o código.</td></tr>
+<tr><td><span class="k">Ctrl+O</span></td><td>Gerar os métodos obrigatórios (ex.: os 3 do Adapter).</td></tr>
+<tr><td><span class="k">Shift+F6</span></td><td>Renomear em todo o projeto (classe, variável, id).</td></tr>
+<tr><td><span class="k">Ctrl+Shift+F</span> / <span class="k">Ctrl+Shift+R</span></td><td>Procurar / substituir em todos os arquivos (útil para trocar "Flor" pela classe nova).</td></tr>
+<tr><td><span class="k">Shift Shift</span></td><td>Buscar qualquer arquivo.</td></tr>
+<tr><td><span class="k">Ctrl+/</span></td><td>Comentar/descomentar linhas.</td></tr>
+</table>
+
+<h3>3.7 Configuração (se algo der errado no build)</h3>
+<ul>
+  <li><b>JDK:</b> File → Settings → Build, Execution, Deployment → Build Tools → <b>Gradle</b> → <b>Gradle JDK</b>: escolha um <b>JDK 17 ou 21</b> (ex.: "jbr-21"). Com JDK 25 o Gradle 8.13 falha com uma mensagem estranha tipo "25.0.2".</li>
+  <li><b>Sync manual:</b> ícone do elefante "Sync Project with Gradle Files" (ou File → Sync Project with Gradle Files).</li>
+  <li><b>Limpar:</b> Build → Clean Project, depois Build → Rebuild Project.</li>
+  <li><b>Coisas estranhas:</b> File → Invalidate Caches → Invalidate and Restart.</li>
+</ul>
+
+<!-- ================================================================== -->
+<h2 class="quebra">4. RECEITA para a prova (adapte para qualquer classe)</h2>
+<div class="box info">
+Exemplo usado aqui: classe <code>Flor</code> (id, nome, anoDescoberta, cor via Spinner). Se a prova trouxer, por exemplo, <code>Livro { id, titulo, paginas, genero (Spinner) }</code>, faça a troca:
+<table>
+<tr><th>No modelo (Flor)</th><th>Na prova (exemplo Livro)</th></tr>
+<tr><td><code>Flor</code>, <code>minhasFlores</code>, <code>criaFlores()</code></td><td><code>Livro</code>, <code>meusLivros</code>, <code>criaLivros()</code></td></tr>
+<tr><td><code>nome</code> (String, EditText text)</td><td><code>titulo</code> (String, EditText text)</td></tr>
+<tr><td><code>anoDescoberta</code> (int, EditText number)</td><td><code>paginas</code> (int, EditText number)</td></tr>
+<tr><td><code>cor</code> (String, Spinner)</td><td><code>genero</code> (String, Spinner)</td></tr>
+</table>
+</div>
+
+<h3>Ordem recomendada (faça e TESTE cada passo antes de seguir)</h3>
+<ol>
+  <li><b>Abra o projeto inicial</b> e rode-o uma vez (Seção 3.1).</li>
+  <li><b>Crie a classe do objeto</b> (New → Java Class) e copie os atributos do enunciado. → 5.1</li>
+  <li><b>Crie <code>modelo_de_linha.xml</code></b> com 2 TextViews (altura da raiz = wrap_content). → 5.2</li>
+  <li><b>Crie <code>ModeloDeLinha.java</code></b> (ViewHolder). → 5.3</li>
+  <li><b>Crie <code>AdaptadorObjeto.java</code></b> (com o Toast no click). → 5.4</li>
+  <li><b>No layout da Inicial Logada, ADICIONE o botão Filtrar</b> (id <code>btFiltrar</code>). O código inicial não tem esse botão e o app fecha sem ele! Adicione também os botões Sair (e Perfil, se pedir). → 5.5</li>
+  <li><b>Complete <code>MainActivityInicialLogado</code></b>: 4 objetos, adaptador, RecyclerView, filtro, abrir cadastro, Sair. → 5.5 · <b>Rode e teste.</b></li>
+  <li><b>Login + lembrar login + sair</b> (SharedPreferences) em Login, MainActivity e Inicial. → 5.8 · <b>Teste</b>: logar, fechar o app, abrir de novo (tem que cair na lista), clicar Sair.</li>
+  <li><b>Crie a tela de cadastro</b> (New → Activity → Empty Views Activity) com EditTexts + Spinner + Salvar. → 5.6</li>
+  <li><b>Crie a tela que recebe/exibe</b> (se pedir), com a View verde/vermelha e o botão voltar. → 5.7</li>
+  <li>Se pedir <b>Perfil do usuário</b> → 5.9.</li>
+  <li><b>Revise o layout</b>: nenhuma View com aviso vermelho na Component Tree (todas ancoradas).</li>
+  <li><b>Teste tudo</b> no emulador e entregue (File → Export → Export to Zip File).</li>
+</ol>
+<div class="box dica"><b>Atalho:</b> o projeto <code>02_PROJETO_RESOLVIDO_MODELO</code> do kit já faz TUDO isso com a classe Flor e compila. Se faltar tempo, copie os arquivos dele para o projeto da prova e use <span class="k">Ctrl+Shift+R</span> para trocar <code>Flor</code>, <code>nome</code>, <code>cor</code> etc. Também dá para abrir o resolvido direto e só trocar a classe. Lembre de copiar também os XML de <code>res/layout</code> e as linhas novas do <code>AndroidManifest.xml</code>.</div>
+
+<!-- ================================================================== -->
+<h2 class="quebra">5. Código completo, peça por peça</h2>
+<p>Todo este código está no projeto <code>02_PROJETO_RESOLVIDO_MODELO</code> (compila sem erros). Pacote: <code>com.example.modeloprovadm1</code>.</p>
+<div class="box info">Estrutura padrão de toda Activity (o Android Studio já cria; <b>não apague</b>): <code>onCreate</code> → <code>setContentView(R.layout.xxx)</code> → bloco do <code>EdgeToEdge/insets</code> → <b>suas vinculações (findViewById)</b> → seus eventos.<br>O bloco de insets usa <code>findViewById(R.id.main)</code>, então a raiz do XML precisa ter <code>android:id="@+id/main"</code>.</div>
+
+<h3>5.1 Classe do objeto — Flor.java</h3>
+<pre><code>package com.example.modeloprovadm1;
+
+import java.io.Serializable;
+
+// CLASSE DO OBJETO (na prova, troque pela classe pedida: copie os atributos do enunciado)
+// &quot;implements Serializable&quot; permite mandar o objeto inteiro por Intent (putExtra) se quiser.
+public class Flor implements Serializable {
+    public int id;
+    public String nome;
+    public int anoDescoberta;
+    // cor deve ser selecionado por um Spinner
+    public String cor;
+}</code></pre>
+
+<h3>5.2 Modelo de linha — res/layout/modelo_de_linha.xml</h3>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!-- MODELO DE LINHA: criado em res/layout &gt; New &gt; Layout Resource File.
+     IMPORTANTE: altura da raiz = wrap_content (se for match_parent, cada linha ocupa a tela toda!) --&gt;
+&lt;androidx.constraintlayout.widget.ConstraintLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;wrap_content&quot;&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/txtNome&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginStart=&quot;8dp&quot;
+        android:layout_marginTop=&quot;12dp&quot;
+        android:layout_marginEnd=&quot;8dp&quot;
+        android:text=&quot;Nome&quot;
+        android:textSize=&quot;17sp&quot;
+        android:textStyle=&quot;bold&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot;
+        app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/txtInfo&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;2dp&quot;
+        android:text=&quot;Info&quot;
+        android:textSize=&quot;12sp&quot;
+        app:layout_constraintEnd_toEndOf=&quot;@+id/txtNome&quot;
+        app:layout_constraintStart_toStartOf=&quot;@+id/txtNome&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/txtNome&quot; /&gt;
+
+    &lt;View
+        android:id=&quot;@+id/divisor&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;1dp&quot;
+        android:layout_marginTop=&quot;12dp&quot;
+        android:background=&quot;#DDDDDD&quot;
+        app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/txtInfo&quot; /&gt;
+&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;</code></pre>
+
+<h3>5.3 ViewHolder — ModeloDeLinha.java</h3>
+<pre><code>package com.example.modeloprovadm1;
+
+import android.view.View;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+// MODELO DE LINHA (ViewHolder): &quot;segura&quot; as Views de UMA linha da lista.
+// Liga o Java com o arquivo res/layout/modelo_de_linha.xml
+public class ModeloDeLinha extends RecyclerView.ViewHolder {
+
+    public TextView txtNome, txtInfo;
+
+    // layout usado por cada linha
+    public static int layout = R.layout.modelo_de_linha;
+
+    public ModeloDeLinha(@NonNull View itemView) {
+        super(itemView);
+        // vinculação: itemView é a linha inflada
+        txtNome = itemView.findViewById(R.id.txtNome);
+        txtInfo = itemView.findViewById(R.id.txtInfo);
+    }
+}</code></pre>
+
+<h3>5.4 Adaptador — AdaptadorObjeto.java (inclui o Toast no click)</h3>
+<pre><code>package com.example.modeloprovadm1;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.ArrayList;
+
+// ADAPTADOR: pega a lista de objetos (dados) e coloca cada um em uma linha (ModeloDeLinha)
+public class AdaptadorObjeto extends RecyclerView.Adapter&lt;ModeloDeLinha&gt; {
+
+    // dados exibidos na lista
+    public ArrayList&lt;Flor&gt; dados;
+
+    public AdaptadorObjeto() {
+        dados = new ArrayList&lt;&gt;();
+    }
+
+    // 1) cria a linha: &quot;infla&quot; o XML do modelo de linha
+    @NonNull
+    @Override
+    public ModeloDeLinha onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(ModeloDeLinha.layout, parent, false);
+        ModeloDeLinha holder = new ModeloDeLinha(view);
+        return holder;
+    }
+
+    // 2) coloca os dados do objeto da posição &quot;position&quot; na linha
+    @Override
+    public void onBindViewHolder(@NonNull ModeloDeLinha holder, int position) {
+        Flor f = dados.get(position);
+        // ao menos DUAS informações do objeto na linha
+        holder.txtNome.setText(f.nome);
+        holder.txtInfo.setText(&quot;Cor: &quot; + f.cor + &quot;  |  Descoberta: &quot; + f.anoDescoberta);
+
+        // evento de click na linha -&gt; Toast com uma informação
+        holder.itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(v.getContext(), &quot;Nome: &quot; + f.nome, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    // 3) quantos itens a lista tem
+    @Override
+    public int getItemCount() {
+        return dados.size();
+    }
+}</code></pre>
+
+<h3>5.5 Tela Inicial Logada — lista, filtro, cadastro, perfil, sair</h3>
+<h4>activity_main_inicial_logado.xml (com o botão Filtrar que falta no código inicial)</h4>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!-- ATENÇÃO: o código inicial da prova NÃO tem o botão btFiltrar no XML,
+     mas o Java faz findViewById(R.id.btFiltrar). Se não criar o botão, o app FECHA (NullPointerException). --&gt;
+&lt;androidx.constraintlayout.widget.ConstraintLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;
+    android:id=&quot;@+id/main&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    tools:context=&quot;.MainActivityInicialLogado&quot;&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/btSair&quot;
+        style=&quot;@style/Widget.Material3.Button.TextButton&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginStart=&quot;16dp&quot;
+        android:layout_marginTop=&quot;8dp&quot;
+        android:onClick=&quot;Sair&quot;
+        android:text=&quot;Sair&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot;
+        app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/btPerfil&quot;
+        style=&quot;@style/Widget.Material3.Button.TextButton&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginEnd=&quot;16dp&quot;
+        android:onClick=&quot;AbrirPerfil&quot;
+        android:text=&quot;Meu Perfil&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintTop_toTopOf=&quot;@+id/btSair&quot; /&gt;
+
+    &lt;EditText
+        android:id=&quot;@+id/etFilter&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginStart=&quot;16dp&quot;
+        android:layout_marginTop=&quot;8dp&quot;
+        android:layout_marginEnd=&quot;8dp&quot;
+        android:drawableStart=&quot;@drawable/outline_search_24&quot;
+        android:drawablePadding=&quot;8dp&quot;
+        android:ems=&quot;10&quot;
+        android:hint=&quot;Filtrar por nome ou cor&quot;
+        android:inputType=&quot;text&quot;
+        app:layout_constraintEnd_toStartOf=&quot;@+id/btFiltrar&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/btSair&quot; /&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/btFiltrar&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginEnd=&quot;16dp&quot;
+        android:backgroundTint=&quot;#53B175&quot;
+        android:text=&quot;Filtrar&quot;
+        app:layout_constraintBottom_toBottomOf=&quot;@+id/etFilter&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintTop_toTopOf=&quot;@+id/etFilter&quot; /&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/textView4&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;16dp&quot;
+        android:text=&quot;Últimas Flores&quot;
+        android:textSize=&quot;20sp&quot;
+        android:textStyle=&quot;bold&quot;
+        app:layout_constraintStart_toStartOf=&quot;@+id/etFilter&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/etFilter&quot; /&gt;
+
+    &lt;androidx.recyclerview.widget.RecyclerView
+        android:id=&quot;@+id/rvLista&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;0dp&quot;
+        android:layout_marginStart=&quot;16dp&quot;
+        android:layout_marginTop=&quot;8dp&quot;
+        android:layout_marginEnd=&quot;16dp&quot;
+        android:layout_marginBottom=&quot;16dp&quot;
+        app:layout_constraintBottom_toTopOf=&quot;@+id/btAdd&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/textView4&quot;
+        tools:listitem=&quot;@layout/modelo_de_linha&quot; /&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/btAdd&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;56dp&quot;
+        android:layout_marginStart=&quot;32dp&quot;
+        android:layout_marginEnd=&quot;32dp&quot;
+        android:layout_marginBottom=&quot;24dp&quot;
+        android:backgroundTint=&quot;#35AB4F&quot;
+        android:text=&quot;Adicionar Objeto&quot;
+        app:cornerRadius=&quot;28dp&quot;
+        app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot; /&gt;
+&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;</code></pre>
+<h4>MainActivityInicialLogado.java</h4>
+<pre><code>package com.example.modeloprovadm1;
+
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.ArrayList;
+
+public class MainActivityInicialLogado extends AppCompatActivity {
+
+    private RecyclerView rvLista;
+    private EditText etFiltro;
+    private Button btCriarObjeto, btFiltrar;
+    // dados
+    private ArrayList&lt;Flor&gt; minhasFlores;
+    private AdaptadorObjeto adaptador;
+
+    // cria ao menos 4 objetos de exemplo
+    public ArrayList&lt;Flor&gt; criaFlores() {
+        minhasFlores = new ArrayList&lt;&gt;();
+        Flor f = new Flor();
+        f.id = 1;
+        f.nome = &quot;Tulipa Azul&quot;;
+        f.anoDescoberta = 1880;
+        f.cor = &quot;Azul&quot;;
+        minhasFlores.add(f);
+
+        f = new Flor();
+        f.id = 2;
+        f.nome = &quot;Trevo de 4 folhas&quot;;
+        f.anoDescoberta = 1120;
+        f.cor = &quot;Verde&quot;;
+        minhasFlores.add(f);
+
+        f = new Flor();
+        f.id = 3;
+        f.nome = &quot;Girassol&quot;;
+        f.anoDescoberta = 1983;
+        f.cor = &quot;Amarela&quot;;
+        minhasFlores.add(f);
+
+        f = new Flor();
+        f.id = 4;
+        f.nome = &quot;Rosa&quot;;
+        f.anoDescoberta = 1753;
+        f.cor = &quot;Vermelha&quot;;
+        minhasFlores.add(f);
+
+        return minhasFlores;
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main_inicial_logado);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+        // vinculações
+        rvLista = findViewById(R.id.rvLista);
+        etFiltro = findViewById(R.id.etFilter);
+        btCriarObjeto = findViewById(R.id.btAdd);
+        btFiltrar = findViewById(R.id.btFiltrar);
+
+        // dados + adaptador + RecyclerView
+        criaFlores();
+        adaptador = new AdaptadorObjeto();
+        adaptador.dados.addAll(minhasFlores);
+        rvLista.setLayoutManager(new LinearLayoutManager(getApplicationContext()));
+        rvLista.setAdapter(adaptador);
+
+        // FILTRO: percorre a lista e guarda só quem contém o texto (nome OU cor)
+        btFiltrar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                ArrayList&lt;Flor&gt; filtrados = new ArrayList&lt;&gt;();
+                String filtro = etFiltro.getText().toString().toLowerCase();
+                for (Flor f : minhasFlores) {
+                    if (f.nome.toLowerCase().contains(filtro)
+                            || f.cor.toLowerCase().contains(filtro)) {
+                        filtrados.add(f);
+                    }
+                }
+                adaptador.dados.clear();
+                adaptador.dados.addAll(filtrados);
+                adaptador.notifyDataSetChanged(); // avisa a lista que mudou
+            }
+        });
+
+        // abrir tela de cadastro
+        btCriarObjeto.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent it = new Intent(getApplicationContext(), MainActivityCadastrarObjeto.class);
+                startActivity(it);
+            }
+        });
+    }
+
+    // ligado no XML: android:onClick=&quot;AbrirPerfil&quot;
+    public void AbrirPerfil(View v) {
+        Intent it = new Intent(getApplicationContext(), MainActivityPerfilUsuario.class);
+        startActivity(it);
+    }
+
+    // SAIR (deslogar): apaga TUDO que foi salvo e volta para a tela inicial
+    public void Sair(View v) {
+        SharedPreferences preferences = getSharedPreferences(&quot;sessao&quot;, MODE_PRIVATE);
+        SharedPreferences.Editor edit = preferences.edit();
+        edit.clear();
+        edit.apply();
+
+        Intent it = new Intent(getApplicationContext(), MainActivity.class);
+        it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(it);
+        finish();
+    }
+}</code></pre>
+
+<h3>5.6 Tela de cadastro — Spinner + Intent com putExtra</h3>
+<h4>activity_main_cadastrar_objeto.xml</h4>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;androidx.constraintlayout.widget.ConstraintLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;
+    android:id=&quot;@+id/main&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    tools:context=&quot;.MainActivityCadastrarObjeto&quot;&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/tvTitulo&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;24dp&quot;
+        android:text=&quot;Cadastrar Objeto&quot;
+        android:textAppearance=&quot;@style/TextAppearance.AppCompat.Display1&quot;
+        android:textColor=&quot;#000000&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot;
+        app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+
+    &lt;!-- inputType=&quot;number&quot; = só números (para atributos int) --&gt;
+    &lt;EditText
+        android:id=&quot;@+id/etId&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginStart=&quot;24dp&quot;
+        android:layout_marginTop=&quot;32dp&quot;
+        android:layout_marginEnd=&quot;24dp&quot;
+        android:ems=&quot;10&quot;
+        android:hint=&quot;Id&quot;
+        android:inputType=&quot;number&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/tvTitulo&quot; /&gt;
+
+    &lt;EditText
+        android:id=&quot;@+id/etNome&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;16dp&quot;
+        android:ems=&quot;10&quot;
+        android:hint=&quot;Nome&quot;
+        android:inputType=&quot;text&quot;
+        app:layout_constraintEnd_toEndOf=&quot;@+id/etId&quot;
+        app:layout_constraintStart_toStartOf=&quot;@+id/etId&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/etId&quot; /&gt;
+
+    &lt;EditText
+        android:id=&quot;@+id/etAno&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;16dp&quot;
+        android:ems=&quot;10&quot;
+        android:hint=&quot;Ano de descoberta&quot;
+        android:inputType=&quot;number&quot;
+        app:layout_constraintEnd_toEndOf=&quot;@+id/etId&quot;
+        app:layout_constraintStart_toStartOf=&quot;@+id/etId&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/etNome&quot; /&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/tvLabelCor&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;20dp&quot;
+        android:text=&quot;Cor&quot;
+        android:textStyle=&quot;bold&quot;
+        app:layout_constraintStart_toStartOf=&quot;@+id/etId&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/etAno&quot; /&gt;
+
+    &lt;Spinner
+        android:id=&quot;@+id/spCor&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;48dp&quot;
+        android:layout_marginTop=&quot;8dp&quot;
+        app:layout_constraintEnd_toEndOf=&quot;@+id/etId&quot;
+        app:layout_constraintStart_toStartOf=&quot;@+id/etId&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/tvLabelCor&quot; /&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/btSalvar&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;56dp&quot;
+        android:layout_marginBottom=&quot;24dp&quot;
+        android:backgroundTint=&quot;#35AB4F&quot;
+        android:text=&quot;Salvar&quot;
+        app:cornerRadius=&quot;28dp&quot;
+        app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+        app:layout_constraintEnd_toEndOf=&quot;@+id/etId&quot;
+        app:layout_constraintStart_toStartOf=&quot;@+id/etId&quot; /&gt;
+&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;</code></pre>
+<h4>MainActivityCadastrarObjeto.java</h4>
+<pre><code>package com.example.modeloprovadm1;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Spinner;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivityCadastrarObjeto extends AppCompatActivity {
+
+    private EditText etId, etNome, etAno;
+    private Spinner spCor;
+    private Button btSalvar;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main_cadastrar_objeto);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+        // vinculações
+        etId = findViewById(R.id.etId);
+        etNome = findViewById(R.id.etNome);
+        etAno = findViewById(R.id.etAno);
+        spCor = findViewById(R.id.spCor);
+        btSalvar = findViewById(R.id.btSalvar);
+
+        // SPINNER: adaptador com as opções (a 1ª = &quot;nada selecionado&quot;)
+        ArrayAdapter&lt;String&gt; adaptadorSpinner = new ArrayAdapter&lt;&gt;(
+                getApplicationContext(), android.R.layout.simple_list_item_1);
+        spCor.setAdapter(adaptadorSpinner);
+        adaptadorSpinner.add(&quot;Cor não selecionada&quot;);
+        adaptadorSpinner.add(&quot;Amarela&quot;);
+        adaptadorSpinner.add(&quot;Verde&quot;);
+        adaptadorSpinner.add(&quot;Vermelha&quot;);
+        adaptadorSpinner.add(&quot;Azul&quot;);
+
+        btSalvar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String id = etId.getText().toString();
+                String nome = etNome.getText().toString();
+                String ano = etAno.getText().toString();
+                String cor = spCor.getSelectedItem().toString();
+
+                /* SE A PROVA PEDIR &quot;TODOS OS CAMPOS OBRIGATÓRIOS&quot;, descomente:
+                if (nome.isEmpty()) {
+                    etNome.setError(&quot;Campo obrigatório&quot;);
+                    etNome.requestFocus();
+                    return;
+                }
+                if (spCor.getSelectedItemPosition() == 0) {
+                    Toast.makeText(getApplicationContext(), &quot;Selecione a cor!&quot;, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                finish(); // volta para a lista
+                */
+
+                // envia os dados para a tela de exibição
+                Intent it = new Intent(getApplicationContext(), MainActivityExibeInfo.class);
+                it.putExtra(&quot;id&quot;, id);
+                it.putExtra(&quot;nome&quot;, nome);
+                it.putExtra(&quot;ano&quot;, ano);
+                it.putExtra(&quot;cor&quot;, cor);
+                startActivity(it);
+            }
+        });
+    }
+}</code></pre>
+<div class="box alerta"><b>Atributo int (número)?</b> O EditText sempre devolve String. Para virar int: <code>int ano = Integer.parseInt(etAno.getText().toString());</code>. Mas <b>valide antes</b>: com o campo vazio, <code>parseInt("")</code> faz o app <b>fechar</b> (NumberFormatException). Para mandar pela Intent, o mais simples é mandar a String mesmo (como no gabarito do professor).</div>
+
+<h3>5.7 Tela que recebe e exibe — getStringExtra + View verde/vermelha + voltar</h3>
+<h4>activity_main_exibe_info.xml</h4>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;androidx.constraintlayout.widget.ConstraintLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;
+    android:id=&quot;@+id/main&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    tools:context=&quot;.MainActivityExibeInfo&quot;&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/tvTitulo&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;24dp&quot;
+        android:text=&quot;Informações&quot;
+        android:textAppearance=&quot;@style/TextAppearance.AppCompat.Display1&quot;
+        android:textColor=&quot;#000000&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot;
+        app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/tvId&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginStart=&quot;32dp&quot;
+        android:layout_marginTop=&quot;40dp&quot;
+        android:layout_marginEnd=&quot;32dp&quot;
+        android:text=&quot;Id&quot;
+        android:textSize=&quot;16sp&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/tvTitulo&quot; /&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/tvNome&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;12dp&quot;
+        android:text=&quot;Nome&quot;
+        android:textSize=&quot;16sp&quot;
+        app:layout_constraintEnd_toEndOf=&quot;@+id/tvId&quot;
+        app:layout_constraintStart_toStartOf=&quot;@+id/tvId&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/tvId&quot; /&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/tvAno&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;12dp&quot;
+        android:text=&quot;Ano&quot;
+        android:textSize=&quot;16sp&quot;
+        app:layout_constraintEnd_toEndOf=&quot;@+id/tvId&quot;
+        app:layout_constraintStart_toStartOf=&quot;@+id/tvId&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/tvNome&quot; /&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/tvCor&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;12dp&quot;
+        android:text=&quot;Cor&quot;
+        android:textSize=&quot;16sp&quot;
+        app:layout_constraintEnd_toEndOf=&quot;@+id/tvId&quot;
+        app:layout_constraintStart_toStartOf=&quot;@+id/tvId&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/tvAno&quot; /&gt;
+
+    &lt;!-- View cuja cor muda no Java (verde/vermelho) --&gt;
+    &lt;View
+        android:id=&quot;@+id/vValidacao&quot;
+        android:layout_width=&quot;56dp&quot;
+        android:layout_height=&quot;56dp&quot;
+        android:layout_marginTop=&quot;32dp&quot;
+        android:background=&quot;#CCCCCC&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/tvCor&quot; /&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/btVoltar&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;56dp&quot;
+        android:layout_marginStart=&quot;24dp&quot;
+        android:layout_marginEnd=&quot;24dp&quot;
+        android:layout_marginBottom=&quot;24dp&quot;
+        android:backgroundTint=&quot;#53B175&quot;
+        android:onClick=&quot;VoltarLista&quot;
+        android:text=&quot;Voltar para a Lista&quot;
+        app:cornerRadius=&quot;28dp&quot;
+        app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot; /&gt;
+&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;</code></pre>
+<h4>MainActivityExibeInfo.java</h4>
+<pre><code>package com.example.modeloprovadm1;
+
+import android.content.Intent;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivityExibeInfo extends AppCompatActivity {
+
+    private TextView tvId, tvNome, tvAno, tvCor;
+    private View vValidacao;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main_exibe_info);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+        // vinculação
+        tvId = findViewById(R.id.tvId);
+        tvNome = findViewById(R.id.tvNome);
+        tvAno = findViewById(R.id.tvAno);
+        tvCor = findViewById(R.id.tvCor);
+        vValidacao = findViewById(R.id.vValidacao);
+
+        // RECEBE os dados da outra tela (mesmas chaves do putExtra!)
+        Intent it = getIntent();
+        String id = it.getStringExtra(&quot;id&quot;);
+        String nome = it.getStringExtra(&quot;nome&quot;);
+        String ano = it.getStringExtra(&quot;ano&quot;);
+        String cor = it.getStringExtra(&quot;cor&quot;);
+
+        // exibe tudo em TextView
+        tvId.setText(&quot;Id: &quot; + id);
+        tvNome.setText(&quot;Nome: &quot; + nome);
+        tvAno.setText(&quot;Ano de descoberta: &quot; + ano);
+        tvCor.setText(&quot;Cor: &quot; + cor);
+
+        // VIEW DE VALIDAÇÃO: verde se tudo preenchido, vermelho se faltou algo
+        boolean campoVazio = id.isEmpty() || nome.isEmpty() || ano.isEmpty()
+                || cor.equals(&quot;Cor não selecionada&quot;);
+        if (campoVazio) {
+            vValidacao.setBackgroundColor(Color.RED);
+        } else {
+            vValidacao.setBackgroundColor(Color.GREEN);
+        }
+    }
+
+    // ligado no XML: android:onClick=&quot;VoltarLista&quot;
+    public void VoltarLista(View v) {
+        Intent it = new Intent(getApplicationContext(), MainActivityInicialLogado.class);
+        // volta para a lista que já estava aberta (não cria outra por cima)
+        it.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(it);
+        finish();
+    }
+}</code></pre>
+<div class="box dica">O professor usou um <b>CardView</b> como View de cor: <code>cvValidacao.setCardBackgroundColor(Color.RED)</code>. Com uma <code>View</code> simples, use <code>setBackgroundColor(Color.GREEN)</code>. As duas formas valem.</div>
+
+<h3>5.8 Login, lembrar login e sair (SharedPreferences)</h3>
+<h4>MainActivityLogin.java</h4>
+<pre><code>package com.example.modeloprovadm1;
+
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.EditText;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivityLogin extends AppCompatActivity {
+
+    private EditText etEmail, etSenha;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main_login);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+        // vincular objetos
+        etEmail = findViewById(R.id.editTextTextEmailAddress);
+        etSenha = findViewById(R.id.editTextTextPassword);
+    }
+
+    // ligado no XML pelo android:onClick=&quot;abrirInicial&quot;
+    public void abrirInicial(View v) {
+        String email = etEmail.getText().toString();
+        String senha = etSenha.getText().toString();
+
+        // validação: campos obrigatórios (setError mostra o aviso vermelho no campo)
+        if (email.isEmpty()) {
+            etEmail.setError(&quot;Campo obrigatório&quot;);
+            etEmail.requestFocus();
+            return;
+        }
+        if (senha.isEmpty()) {
+            etSenha.setError(&quot;Campo obrigatório&quot;);
+            etSenha.requestFocus();
+            return;
+        }
+
+        // salva a sessão (SharedPreferences = &quot;lembrar login&quot;)
+        SharedPreferences preferences = getSharedPreferences(&quot;sessao&quot;, MODE_PRIVATE);
+        SharedPreferences.Editor edit = preferences.edit();
+        edit.putBoolean(&quot;logado&quot;, true);
+        edit.putString(&quot;email&quot;, email);
+        edit.putString(&quot;senha&quot;, senha);
+        edit.apply();
+
+        Intent it = new Intent(getApplicationContext(), MainActivityInicialLogado.class);
+        startActivity(it);
+        finish();
+    }
+}</code></pre>
+<h4>MainActivity.java (tela inicial: se já logado, pula direto para a lista)</h4>
+<pre><code>package com.example.modeloprovadm1;
+
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        Button btEntrar = findViewById(R.id.btFiltrar);
+        btEntrar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent it = new Intent(getApplicationContext(), MainActivityLogin.class);
+                startActivity(it);
+            }
+        });
+
+        // LEMBRAR LOGIN: se já logou, abre direto a Tela Inicial Logada
+        SharedPreferences preferences = getSharedPreferences(&quot;sessao&quot;, MODE_PRIVATE);
+        boolean logado = preferences.getBoolean(&quot;logado&quot;, false);
+        if (logado) {
+            Intent it = new Intent(getApplicationContext(), MainActivityInicialLogado.class);
+            startActivity(it);
+            finish(); // fecha esta tela para o &quot;voltar&quot; não cair aqui
+        }
+    }
+}</code></pre>
+<p>O <b>Sair</b> está no método <code>Sair(View v)</code> da <code>MainActivityInicialLogado</code> (5.5): <code>edit.clear(); edit.apply();</code> apaga tudo e volta para a tela inicial.</p>
+
+<h3>5.9 Perfil do usuário (exibir e editar dados do login)</h3>
+<h4>activity_main_perfil_usuario.xml</h4>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;androidx.constraintlayout.widget.ConstraintLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;
+    android:id=&quot;@+id/main&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    tools:context=&quot;.MainActivityPerfilUsuario&quot;&gt;
+
+    &lt;TextView
+        android:id=&quot;@+id/tvTitulo&quot;
+        android:layout_width=&quot;wrap_content&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;24dp&quot;
+        android:text=&quot;Perfil do usuário&quot;
+        android:textAppearance=&quot;@style/TextAppearance.AppCompat.Display1&quot;
+        android:textColor=&quot;#000000&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot;
+        app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+
+    &lt;EditText
+        android:id=&quot;@+id/txtEmail&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginStart=&quot;24dp&quot;
+        android:layout_marginTop=&quot;40dp&quot;
+        android:layout_marginEnd=&quot;24dp&quot;
+        android:ems=&quot;10&quot;
+        android:hint=&quot;E-mail&quot;
+        android:inputType=&quot;textEmailAddress&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/tvTitulo&quot; /&gt;
+
+    &lt;EditText
+        android:id=&quot;@+id/txtSenha&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;16dp&quot;
+        android:ems=&quot;10&quot;
+        android:hint=&quot;Senha&quot;
+        android:inputType=&quot;textPassword&quot;
+        app:layout_constraintEnd_toEndOf=&quot;@+id/txtEmail&quot;
+        app:layout_constraintStart_toStartOf=&quot;@+id/txtEmail&quot;
+        app:layout_constraintTop_toBottomOf=&quot;@+id/txtEmail&quot; /&gt;
+
+    &lt;Button
+        android:id=&quot;@+id/btEditar&quot;
+        android:layout_width=&quot;0dp&quot;
+        android:layout_height=&quot;56dp&quot;
+        android:layout_marginBottom=&quot;24dp&quot;
+        android:backgroundTint=&quot;#53B175&quot;
+        android:text=&quot;Salvar alterações&quot;
+        app:cornerRadius=&quot;28dp&quot;
+        app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+        app:layout_constraintEnd_toEndOf=&quot;@+id/txtEmail&quot;
+        app:layout_constraintStart_toStartOf=&quot;@+id/txtEmail&quot; /&gt;
+&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;</code></pre>
+<h4>MainActivityPerfilUsuario.java</h4>
+<pre><code>package com.example.modeloprovadm1;
+
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+// Tela do usuário logado (pedida no Simulado 1): mostra e permite editar e-mail e senha
+public class MainActivityPerfilUsuario extends AppCompatActivity {
+
+    private EditText txtEmail, txtSenha;
+    private Button btEditar;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main_perfil_usuario);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+        txtEmail = findViewById(R.id.txtEmail);
+        txtSenha = findViewById(R.id.txtSenha);
+        btEditar = findViewById(R.id.btEditar);
+
+        // LÊ o que foi salvo no login
+        SharedPreferences preferences = getSharedPreferences(&quot;sessao&quot;, MODE_PRIVATE);
+        txtEmail.setText(preferences.getString(&quot;email&quot;, &quot;&quot;));
+        txtSenha.setText(preferences.getString(&quot;senha&quot;, &quot;&quot;));
+
+        // SALVA as alterações
+        btEditar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                SharedPreferences.Editor edit = preferences.edit();
+                edit.putString(&quot;email&quot;, txtEmail.getText().toString());
+                edit.putString(&quot;senha&quot;, txtSenha.getText().toString());
+                edit.apply();
+                Toast.makeText(getApplicationContext(), &quot;Dados atualizados!&quot;, Toast.LENGTH_SHORT).show();
+                finish();
+            }
+        });
+    }
+}</code></pre>
+
+<h3>5.10 AndroidManifest.xml (todas as telas registradas)</h3>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;manifest xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;&gt;
+
+    &lt;application
+        android:allowBackup=&quot;true&quot;
+        android:dataExtractionRules=&quot;@xml/data_extraction_rules&quot;
+        android:fullBackupContent=&quot;@xml/backup_rules&quot;
+        android:icon=&quot;@mipmap/ic_launcher&quot;
+        android:label=&quot;@string/app_name&quot;
+        android:roundIcon=&quot;@mipmap/ic_launcher_round&quot;
+        android:supportsRtl=&quot;true&quot;
+        android:theme=&quot;@style/Theme.ModeloProvaDM1&quot;&gt;
+        &lt;activity
+            android:name=&quot;.MainActivityCadastrarObjeto&quot;
+            android:exported=&quot;false&quot; /&gt;
+        &lt;activity
+            android:name=&quot;.MainActivityExibeInfo&quot;
+            android:exported=&quot;false&quot; /&gt;
+        &lt;activity
+            android:name=&quot;.MainActivityPerfilUsuario&quot;
+            android:exported=&quot;false&quot; /&gt;
+        &lt;activity
+            android:name=&quot;.MainActivityInicialLogado&quot;
+            android:exported=&quot;false&quot; /&gt;
+        &lt;activity
+            android:name=&quot;.MainActivityLogin&quot;
+            android:exported=&quot;false&quot; /&gt;
+        &lt;activity
+            android:name=&quot;.MainActivity&quot;
+            android:exported=&quot;true&quot;&gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name=&quot;android.intent.action.MAIN&quot; /&gt;
+
+                &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot; /&gt;
+            &lt;/intent-filter&gt;
+        &lt;/activity&gt;
+    &lt;/application&gt;
+
+&lt;/manifest&gt;</code></pre>
+
+<!-- ================================================================== -->
+<h2 class="quebra">6. Outros conteúdos que podem cair</h2>
+
+<h3>6.1 Toast, setError, Log</h3>
+<pre><code>Toast.makeText(getApplicationContext(), "Mensagem", Toast.LENGTH_SHORT).show(); // ou LENGTH_LONG
+// dentro do Adapter use v.getContext() no lugar de getApplicationContext()
+
+etNome.setError("Campo obrigatório");   // aviso vermelho no EditText
+etNome.requestFocus();                  // coloca o cursor no campo
+
+Log.d("TESTE", "valor = " + nome);      // aparece no Logcat (filtre por TESTE)</code></pre>
+
+<h3>6.2 Abrir outra tela, voltar, mandar um objeto inteiro</h3>
+<pre><code>// abrir
+Intent it = new Intent(getApplicationContext(), OutraActivity.class);
+it.putExtra("nome", nome);            // mandar dados (String, int, boolean...)
+startActivity(it);
+
+// receber (na OutraActivity)
+String nome = getIntent().getStringExtra("nome");
+int idade   = getIntent().getIntExtra("idade", 0);   // 0 = valor padrão
+
+// voltar para a tela anterior (fecha a atual)
+finish();
+
+// mandar o OBJETO inteiro (a classe precisa ter "implements Serializable")
+it.putExtra("flor", flor);
+Flor f = (Flor) getIntent().getSerializableExtra("flor");</code></pre>
+
+<h3>6.3 Evento de click: 2 formas</h3>
+<pre><code>// Forma 1: no XML do botão ->  android:onClick="Salvar"
+public void Salvar(View v) { ... }      // método public, void, com parâmetro View
+
+// Forma 2: no Java
+btSalvar.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) { ... }
+});</code></pre>
+
+<h3>6.4 Spinner com lista de String (alternativa usada em aula)</h3>
+<pre><code>ArrayList&lt;String&gt; dadosSpinner = new ArrayList&lt;&gt;();
+dadosSpinner.add("Selecione");
+dadosSpinner.add("Aniversário");
+dadosSpinner.add("Casamento");
+ArrayAdapter&lt;String&gt; adaptador = new ArrayAdapter&lt;&gt;(getApplicationContext(),
+        android.R.layout.simple_list_item_1);
+adaptador.addAll(dadosSpinner);
+spCategoria.setAdapter(adaptador);
+
+String escolhido = spCategoria.getSelectedItem().toString();
+int posicao      = spCategoria.getSelectedItemPosition();   // 0 = "Selecione"</code></pre>
+
+<h3>6.5 RadioButton / RadioGroup</h3>
+<pre><code>&lt;RadioGroup android:id="@+id/radioGroup" ... &gt;
+    &lt;RadioButton android:id="@+id/rbPublico" android:text="Público" android:checked="true" ... /&gt;
+    &lt;RadioButton android:id="@+id/rbPrivado" android:text="Privado" ... /&gt;
+&lt;/RadioGroup&gt;
+
+RadioGroup rgVisibilidade = findViewById(R.id.radioGroup);
+String opcao = "Público";
+if (rgVisibilidade.getCheckedRadioButtonId() == R.id.rbPrivado) {
+    opcao = "Privado";
+}</code></pre>
+
+<h3>6.6 CheckBox (ex.: aceitar termos habilita o botão)</h3>
+<pre><code>btAceitar.setEnabled(false);
+chAceitar.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+    @Override
+    public void onCheckedChanged(@NonNull CompoundButton buttonView, boolean isChecked) {
+        btAceitar.setEnabled(isChecked);
+    }
+});
+boolean marcado = chAceitar.isChecked();</code></pre>
+
+<h3>6.7 AlertDialog (confirmar exclusão)</h3>
+<pre><code>AlertDialog.Builder builder = new AlertDialog.Builder(MainActivityEditarUsuario.this); // NomeDaActivity.this !
+builder.setTitle("Exclusão de registro");
+builder.setMessage("Você realmente deseja excluir esse registro?");
+builder.setNegativeButton("Não", null);
+builder.setPositiveButton("Sim", new DialogInterface.OnClickListener() {
+    @Override
+    public void onClick(DialogInterface dialog, int which) {
+        Toast.makeText(getApplicationContext(), "Excluído!", Toast.LENGTH_LONG).show();
+    }
+});
+builder.show();
+// import androidx.appcompat.app.AlertDialog;  e  import android.content.DialogInterface;</code></pre>
+
+<h3>6.8 WebView (exibir um HTML local)</h3>
+<pre><code>// arquivo em app/src/main/assets/index.html  (New → Folder → Assets Folder)
+WebView wvTermo = findViewById(R.id.webviewTermo);
+wvTermo.loadUrl("file:///android_asset/index.html");
+// página da internet: wvTermo.loadUrl("https://...") + no Manifest:
+// &lt;uses-permission android:name="android.permission.INTERNET" /&gt;</code></pre>
+
+<h3>6.9 Validação de senha igual a "repetir senha"</h3>
+<pre><code>if (!senha.equals(confirmarSenha)) {          // String compara com equals, NUNCA com ==
+    etSenha.setError("Senha e confirmação não conferem");
+    etConfirmar.setError("Senha e confirmação não conferem");
+    return;
+}</code></pre>
+
+<h3>6.10 Classe com constantes (categorias) — padrão das aulas</h3>
+<pre><code>public class Categorias {
+    public static final String ANIVERSARIO = "Aniversário";
+    public static final String CASAMENTO = "Casamento";
+    public static ArrayList&lt;String&gt; getCategorias() {
+        ArrayList&lt;String&gt; dados = new ArrayList&lt;&gt;();
+        dados.add(ANIVERSARIO);
+        dados.add(CASAMENTO);
+        return dados;
+    }
+}</code></pre>
+
+<h3>6.11 Cor da View conforme a categoria (exercício do RecyclerView)</h3>
+<pre><code>// no onBindViewHolder
+if (c.categoria.equals("Aniversário")) {
+    holder.vCor.setBackgroundColor(Color.RED);
+} else if (c.categoria.equals("Casamento")) {
+    holder.vCor.setBackgroundColor(Color.YELLOW);
+} else {
+    holder.vCor.setBackgroundColor(Color.GRAY);
+}
+// cor personalizada: Color.parseColor("#53B175")</code></pre>
+
+<h3>6.12 RecyclerView horizontal</h3>
+<pre><code>rv.setLayoutManager(new LinearLayoutManager(getApplicationContext(),
+        LinearLayoutManager.HORIZONTAL, false));</code></pre>
+
+<h3>6.13 Room (banco de dados) — só se pedirem persistência</h3>
+<p><b>1)</b> Em <code>app/build.gradle.kts</code>, dentro de <code>dependencies { }</code>, depois <b>Sync</b> (precisa de internet!):</p>
+<pre><code>val room_version = "2.8.5"
+implementation("androidx.room:room-runtime:$room_version")
+annotationProcessor("androidx.room:room-compiler:$room_version")</code></pre>
+<p><b>2)</b> Entidade, DAO e Base:</p>
+<pre><code>@Entity
+public class Convite {
+    @PrimaryKey(autoGenerate = true)
+    public Integer id;
+    public String destinatario;
+    public String categoria;
+}
+
+@Dao
+public interface ConviteDAO {
+    @Query("SELECT * FROM convite ORDER BY destinatario ASC")
+    List&lt;Convite&gt; listarTodos();
+    @Query("SELECT * FROM convite WHERE destinatario LIKE :filtroNome")
+    List&lt;Convite&gt; listarTodosPorNome(String filtroNome);   // passe "%" + texto + "%"
+    @Insert  long inserir(Convite convite);
+    @Update  void atualizar(Convite convite);
+    @Delete  void excluir(Convite convite);
+}
+
+@Database(entities = {Convite.class}, version = 1, exportSchema = false)
+public abstract class BaseDeDadosDaApp extends RoomDatabase {
+    public abstract ConviteDAO conviteDao();
+}</code></pre>
+<p><b>3)</b> Usar na Activity:</p>
+<pre><code>BaseDeDadosDaApp db = Room.databaseBuilder(getApplicationContext(),
+        BaseDeDadosDaApp.class, "aula_android").allowMainThreadQueries().build();
+ConviteDAO dao = db.conviteDao();
+dao.inserir(convite);
+adaptador.dados.clear();
+adaptador.dados.addAll(dao.listarTodos());
+adaptador.notifyDataSetChanged();</code></pre>
+<div class="box alerta">Para a lista atualizar depois de cadastrar, recarregue os dados no <code>onResume()</code> da tela da lista (ele roda toda vez que a tela volta a aparecer).</div>
+
+<h3>6.14 Carregar imagem da galeria (aula da semana 6)</h3>
+<pre><code>private ActivityResultLauncher&lt;Intent&gt; tratadorDeResposta;
+// no onCreate:
+tratadorDeResposta = registerForActivityResult(
+    new ActivityResultContracts.StartActivityForResult(),
+    new ActivityResultCallback&lt;ActivityResult&gt;() {
+        @Override
+        public void onActivityResult(ActivityResult result) {
+            if (result.getResultCode() == RESULT_OK) {
+                Uri uri = result.getData().getData();
+                ivImagem.setImageURI(uri);
+            }
+        }
+    });
+ivImagem.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        Intent it = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        tratadorDeResposta.launch(it);
+    }
+});</code></pre>
+
+<!-- ================================================================== -->
+<h2 class="quebra">7. Layouts: ancorar e estilizar</h2>
+<h3>7.1 Regras do ConstraintLayout</h3>
+<ul>
+  <li>Toda View precisa de pelo menos <b>1 constraint horizontal</b> (Start/End) e <b>1 vertical</b> (Top/Bottom). Sem isso ela "pula" para o canto em (0,0) quando o app roda.</li>
+  <li><code>layout_width="0dp"</code> + Start e End ancorados = <b>ocupa a largura disponível</b> (match constraint). É o jeito certo de fazer campo/botão "largura toda".</li>
+  <li><b>Evite tamanhos fixos grandes</b> como <code>349dp</code>: em celular menor a View passa da tela. Prefira <code>0dp</code> com margens.</li>
+  <li>Para centralizar: Start→parent e End→parent.</li>
+  <li>Para empilhar: <code>app:layout_constraintTop_toBottomOf="@+id/viewDeCima"</code>.</li>
+  <li>Botão no rodapé: <code>app:layout_constraintBottom_toBottomOf="parent"</code> + marginBottom.</li>
+  <li>Lista que preenche o meio: RecyclerView com <code>width=0dp</code>, <code>height=0dp</code>, Top abaixo do título, Bottom acima do botão.</li>
+  <li><code>tools:layout_editor_absoluteX/Y</code> no XML = View <b>não ancorada</b> (só posição de editor). Troque por constraints.</li>
+</ul>
+<table>
+<tr><th>Atributo</th><th>Exemplo</th><th>Para quê</th></tr>
+<tr><td>android:id</td><td>@+id/etNome</td><td>Nome usado no findViewById</td></tr>
+<tr><td>android:text / hint</td><td>"Salvar" / "Informe o nome"</td><td>Texto / dica cinza no campo vazio</td></tr>
+<tr><td>android:inputType</td><td>text, number, textEmailAddress, textPassword, date</td><td>Teclado e máscara do EditText</td></tr>
+<tr><td>android:textSize / textStyle</td><td>18sp / bold</td><td>Tamanho (sempre em <b>sp</b>) e negrito</td></tr>
+<tr><td>android:textColor</td><td>#000000</td><td>Cor do texto</td></tr>
+<tr><td>android:backgroundTint</td><td>#53B175</td><td>Cor de fundo do <b>Button</b> (Material)</td></tr>
+<tr><td>app:cornerRadius</td><td>28dp</td><td>Botão arredondado</td></tr>
+<tr><td>android:background</td><td>#EEEEEE ou @drawable/x</td><td>Fundo de View/TextView/EditText</td></tr>
+<tr><td>android:layout_margin*</td><td>16dp</td><td>Espaço externo (sempre em <b>dp</b>)</td></tr>
+<tr><td>android:padding*</td><td>12dp</td><td>Espaço interno</td></tr>
+<tr><td>android:drawableStart</td><td>@drawable/outline_search_24</td><td>Ícone à esquerda no EditText/TextView</td></tr>
+<tr><td>android:onClick</td><td>Sair</td><td>Chama <code>public void Sair(View v)</code></td></tr>
+</table>
+<h3>7.2 Cores e estilos reutilizáveis</h3>
+<pre><code>&lt;!-- res/values/colors.xml --&gt;
+&lt;color name="verde"&gt;#53B175&lt;/color&gt;
+&lt;!-- uso no XML --&gt;  android:backgroundTint="@color/verde"
+&lt;!-- uso no Java --&gt;  ContextCompat.getColor(this, R.color.verde)
+
+&lt;!-- fundo arredondado: res/drawable/bg_campo.xml (New → Drawable Resource File) --&gt;
+&lt;shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle"&gt;
+    &lt;solid android:color="#F5F5F5" /&gt;
+    &lt;stroke android:width="1dp" android:color="#E2E2E2" /&gt;
+    &lt;corners android:radius="8dp" /&gt;
+&lt;/shape&gt;
+&lt;!-- uso --&gt;  android:background="@drawable/bg_campo"</code></pre>
+<p>Cores do Figma do modelo: verde dos botões <code>#53B175</code> / <code>#35AB4F</code>; campos cinza claro <code>#F2F3F2</code>; textos <code>#181725</code> e cinza <code>#7C7C7C</code>.</p>
+
+<!-- ================================================================== -->
+<h2 class="quebra">8. Erros comuns e como resolver</h2>
+<table>
+<tr><th>Sintoma</th><th>Causa provável</th><th>Solução</th></tr>
+<tr><td>App <b>fecha</b> ao abrir a Inicial Logada</td><td><code>findViewById(R.id.btFiltrar)</code> devolve null porque <b>o botão não existe no XML</b> (código inicial da prova!)</td><td>Adicione o Button com <code>android:id="@+id/btFiltrar"</code> no XML</td></tr>
+<tr><td><code>NullPointerException</code> no Logcat</td><td>id do findViewById não bate com o XML, ou View é de outro layout</td><td>Confira o id no XML da MESMA tela do <code>setContentView</code></td></tr>
+<tr><td><code>ActivityNotFoundException</code></td><td>Activity não declarada no Manifest</td><td>Adicione <code>&lt;activity android:name=".NomeDaActivity" android:exported="false" /&gt;</code> (ou crie a tela pelo menu New → Activity)</td></tr>
+<tr><td><code>NumberFormatException</code></td><td><code>Integer.parseInt("")</code> com o campo vazio</td><td>Valide <code>isEmpty()</code> antes, ou mande como String</td></tr>
+<tr><td><code>IllegalStateException: Could not find method X(View)</code></td><td>android:onClick com nome errado, ou método não é <code>public void X(View v)</code></td><td>Mesmo nome (maiúsculas contam), public, parâmetro View</td></tr>
+<tr><td>Lista vazia, sem erro</td><td>Esqueceu <code>setLayoutManager</code>, <code>setAdapter</code> ou de adicionar os dados</td><td>Veja 5.5</td></tr>
+<tr><td>Cada item da lista ocupa a tela toda</td><td>Raiz do modelo_de_linha com <code>layout_height="match_parent"</code></td><td>Troque para <code>wrap_content</code></td></tr>
+<tr><td>Filtro não atualiza a lista</td><td>Faltou <code>notifyDataSetChanged()</code></td><td><code>adaptador.notifyDataSetChanged();</code></td></tr>
+<tr><td>Texto vermelho "Cannot resolve symbol Toast/Intent…"</td><td>Falta import</td><td>Clique e aperte <span class="k">Alt+Enter</span> → Import class</td></tr>
+<tr><td>"Cannot resolve symbol R"</td><td>Erro em algum XML (o R não é gerado)</td><td>Veja a aba Build, corrija o XML e faça Build → Rebuild</td></tr>
+<tr><td>Comparação de String não funciona</td><td>Usou <code>==</code></td><td>Use <code>texto.equals("x")</code> / <code>isEmpty()</code></td></tr>
+<tr><td>Views amontoadas no canto quando roda</td><td>Sem constraints</td><td>Ancore (Seção 7)</td></tr>
+<tr><td>Gradle: "25.0.2" / "Unsupported class file major version"</td><td>JDK muito novo</td><td>Gradle JDK = 17 ou 21 (Seção 3.7)</td></tr>
+<tr><td>Gradle sync falha sem internet</td><td>Dependências não baixadas</td><td>Sincronize ANTES das 19:30; se der, peça ajuda ao professor</td></tr>
+<tr><td>Sair não "desloga"</td><td>Faltou <code>apply()</code> ou o nome do arquivo de preferências é diferente</td><td>Use sempre o mesmo nome (<code>"sessao"</code>) e termine com <code>apply()</code></td></tr>
+<tr><td>Botão voltar do celular volta para o Login</td><td>Tela anterior não foi fechada</td><td><code>finish()</code> depois do <code>startActivity</code></td></tr>
+</table>
+
+<!-- ================================================================== -->
+<h2>9. Teoria rápida</h2>
+<table>
+<tr><th>Conceito</th><th>Resumo</th></tr>
+<tr><td><b>Activity</b></td><td>Uma tela. É um par: classe Java (<code>extends AppCompatActivity</code>) + layout XML. Precisa estar no Manifest.</td></tr>
+<tr><td><b>Ciclo de vida</b></td><td>onCreate → onStart → onResume (visível) → onPause → onStop → onDestroy. Configure a tela no <code>onCreate</code>. Recarregue dados no <code>onResume</code>.</td></tr>
+<tr><td><b>View</b></td><td>Todo componente visual (TextView, Button, EditText, Spinner, ImageView, RecyclerView…). <b>ViewGroup</b> = container (ConstraintLayout, LinearLayout).</td></tr>
+<tr><td><b>findViewById</b></td><td>Liga a variável Java à View do XML pelo id (vinculação).</td></tr>
+<tr><td><b>Intent</b></td><td>"Intenção" de fazer algo: abrir outra Activity, levar dados (<code>putExtra</code>), abrir a galeria… <i>Explícita</i> = diz a classe destino. <i>Implícita</i> = diz a ação (ACTION_PICK, ACTION_VIEW).</td></tr>
+<tr><td><b>Toast</b></td><td>Mensagem rápida flutuante. <code>makeText(contexto, texto, duração).show()</code>.</td></tr>
+<tr><td><b>Context</b></td><td>Referência ao app/tela. <code>getApplicationContext()</code>, <code>this</code>, <code>NomeActivity.this</code> (obrigatório no AlertDialog), <code>v.getContext()</code> no Adapter.</td></tr>
+<tr><td><b>RecyclerView</b></td><td>Lista eficiente: <b>recicla</b> as linhas (cria só as visíveis). Peças: <b>modelo de linha (XML)</b> + <b>ViewHolder</b> (ModeloDeLinha) + <b>Adapter</b> + <b>LayoutManager</b>.</td></tr>
+<tr><td><b>Adapter – 3 métodos</b></td><td><code>onCreateViewHolder</code> (cria/infla a linha) · <code>onBindViewHolder</code> (põe os dados na linha) · <code>getItemCount</code> (quantidade).</td></tr>
+<tr><td><b>ListView + ArrayAdapter</b></td><td>Lista antiga/simples: só um TextView por linha (<code>android.R.layout.simple_list_item_1</code>). Também é o que o Spinner usa.</td></tr>
+<tr><td><b>SharedPreferences</b></td><td>Guarda pares chave-valor pequenos no aparelho (login, configurações). <code>getSharedPreferences("nome", MODE_PRIVATE)</code>; escrever: <code>edit().putX().apply()</code>; ler: <code>getX("chave", padrão)</code>; apagar: <code>edit().clear().apply()</code>.</td></tr>
+<tr><td><b>Persistência</b></td><td>SharedPreferences (chave-valor) · arquivos (armazenamento interno/externo) · banco SQLite com <b>Room</b> (@Entity, @Dao, @Database).</td></tr>
+<tr><td><b>dp / sp</b></td><td>dp = tamanho independente de densidade (margens, larguras). sp = igual ao dp, mas respeita o tamanho de fonte do usuário (use em textSize).</td></tr>
+<tr><td><b>Views vs Jetpack Compose</b></td><td>A disciplina usa <b>Views + XML</b> (Java). Compose é a forma nova, declarativa (Kotlin, sem XML). Por isso é "Empty <b>Views</b> Activity".</td></tr>
+<tr><td><b>Serializable</b></td><td>Interface que permite transformar o objeto em bytes, por exemplo para mandar por Intent (<code>putExtra("obj", obj)</code>).</td></tr>
+</table>
+
+<p style="margin-top:30px; text-align:center; color:#666">Boa prova! Faça um passo de cada vez e rode o app após cada passo.</p>
+</body>
+</html>

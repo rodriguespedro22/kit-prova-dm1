@@ -1,0 +1,65 @@
+﻿Exercício Prático - Implementar o RecyclerView do Figma
+
+
+Caso não possua seu código, baixe em: link.
+
+
+O objetivo é implementar a tela do figma (link) com a listagem de convites - assim como  representado na imagem abaixo. Para tanto, observe os seguintes requisitos:
+* Esta tela tem de abrir quando clicar em “Ver Todos”, presente na tela MainActivityInicial.
+* Criar MainActivityConvites como Empty Views Activity
+* Criar layout modelo_de_linha_convite.xml
+* Criar classe ModeloDeLinhaConvite
+* Criar classe AdaptadorConvites
+* Dica: Utilize a tela de MainActivityInicial como exemplo inicial
+* O modelo de linha de cada convite deve conter uma View cuja cor seja determinada pela categoria. Por exemplo: se aniversário usar a cor vermelha, se casamento usar a cor amarela, etc.
+* Use dados estáticos para testar.
+* O filtro de busca deve funcionar filtrando dados estáticos. Para facilitar, filtre por nome ou categoria
+* Será avaliada a qualidade do código e uso de componentes visuais. (exportar usando Export to zip File).
+  
+
+ 
+EditText + Buttom ou SearchView
+
+
+
+
+RecyclerView
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+FloatActionButton ou Button

@@ -1,0 +1,8 @@
+Arquivos do projeto resolvido (classe Flor), numerados na ORDEM da receita (Secao 4 do guia).
+Na prova: crie o arquivo com o MESMO nome no Android Studio (sem o numero na frente),
+cole o conteudo e troque Flor/nome/anoDescoberta/cor pelos atributos da classe da prova.
+
+ .java -> botao direito no pacote com.example.modeloprovadm1 > New > Java Class
+          (telas: New > Activity > Empty Views Activity, ja cria o XML e registra no Manifest)
+ .xml  -> res/layout (Layout Resource File) - cole substituindo todo o conteudo
+ 15_AndroidManifest.xml -> copie so as linhas <activity ...> que faltarem
