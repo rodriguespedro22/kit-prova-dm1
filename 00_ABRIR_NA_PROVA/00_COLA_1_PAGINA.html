@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>COLA - Prova DM1</title>
+<style>
+@page{size:A4;margin:7mm}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;font-size:10pt;line-height:1.28;color:#111;margin:0}
+h1{font-size:15pt;margin:0 0 2px;color:#1b5e20}
+.sub{font-size:9.5pt;color:#333;margin-bottom:6px}
+h2{font-size:11.5pt;background:#2e7d32;color:#fff;padding:3px 8px;margin:8px 0 4px;border-radius:3px}
+ol,ul{margin:2px 0 2px 18px;padding:0}
+li{margin:1px 0}
+table{border-collapse:collapse;width:100%;font-size:10pt}
+td,th{border:1px solid #bbb;padding:3px 6px;vertical-align:top;text-align:left}
+th{background:#e8f5e9}
+code,pre{font-family:Consolas,monospace;font-size:9pt}
+code{background:#f1f1f1;padding:0 3px;border-radius:2px}
+pre{background:#f6f8f6;border:1px solid #cfd8cf;padding:4px 7px;margin:3px 0;white-space:pre-wrap}
+.cols{display:flex;gap:10px}.cols>div{flex:1}
+.box{border:2px solid #c62828;background:#fff5f5;padding:4px 8px;border-radius:4px;margin-top:6px}
+b.k{background:#222;color:#fff;padding:0 4px;border-radius:3px;font-weight:600}
+@media print{body{zoom:.86}}</style></head><body>
+
+<h1>COLA — Prova Desenvolvimento Mobile I</h1>
+<div class="sub">Só o essencial. Código completo: pasta <code>CODIGO_PRONTO_NA_ORDEM</code> (arquivos 01 a 15) — copie e troque <code>Flor</code>/<code>nome</code>/<code>cor</code> pelos nomes da prova. Detalhes: Seção 1 do GUIA.</div>
+
+<h2>1. O que a prova pede (igual aos simulados)</h2>
+<ol>
+<li><b>Lista</b> (RecyclerView) com objetos da classe da prova + <b>Toast</b> ao clicar na linha.</li>
+<li><b>Filtro</b> da lista (botão Filtrar — <u>o código inicial NÃO tem esse botão no XML: crie com id <code>btFiltrar</code></u>).</li>
+<li><b>Cadastro</b> com EditTexts + <b>Spinner</b> → envia por <code>putExtra</code> → outra tela <b>exibe</b> (View verde/vermelha).</li>
+<li><b>Login lembrado</b> (SharedPreferences) + botão <b>Sair</b>.</li>
+<li><b>Todas as Views ancoradas</b>.</li>
+</ol>
+
+<h2>2. Ancoragem (ConstraintLayout)</h2>
+<div class="cols"><div>
+<b>Regra:</b> toda View precisa de <b>1 âncora vertical</b> (cima/baixo) e <b>1 horizontal</b> (esquerda/direita).
+<ol>
+<li>Arraste a View para a tela (modo <b>Design</b>) e clique nela: aparecem 4 bolinhas.</li>
+<li><b>Bolinha de cima</b> → topo da tela, ou parte de baixo da View acima.</li>
+<li><b>Bolinha esquerda</b> → borda esquerda; <b>direita</b> → borda direita (centraliza).</li>
+<li>Esticar na largura: <code>layout_width = 0dp</code>.</li>
+<li>Botão no rodapé: <b>bolinha de baixo</b> → borda de baixo.</li>
+<li><b>Conferir:</b> Component Tree sem ícone vermelho.</li>
+</ol>
+</div><div>
+No XML (aba <b>Code</b>), uma View ancorada tem:
+<pre>android:layout_width="0dp"
+app:layout_constraintTop_toBottomOf="@+id/etNome"
+app:layout_constraintStart_toStartOf="parent"
+app:layout_constraintEnd_toEndOf="parent"</pre>
+Botão no rodapé:
+<pre>app:layout_constraintBottom_toBottomOf="parent"</pre>
+Toda View que o Java usa precisa de <code>android:id="@+id/..."</code>.
+</div></div>
+
+<h2>3. O que escrever em cada arquivo</h2>
+<table>
+<tr><th style="width:27%">Arquivo (como criar)</th><th>O que vai dentro</th></tr>
+<tr><td><b>Flor.java</b> — classe da prova<br><small>botão direito no pacote → New → Java Class</small></td><td>Atributos do enunciado: <code>private String nome; private int ano;</code> → cursor embaixo → <b class="k">Alt+Insert</b> → Constructor (selecione todos) e de novo → Getter and Setter. Depois do nome da classe: <code>implements Serializable</code>.</td></tr>
+<tr><td><b>modelo_de_linha.xml</b><br><small>res/layout → New → Layout Resource File</small></td><td>2 TextViews (<code>txtNome</code>, <code>txtInfo</code>). <b>Altura da raiz = <code>wrap_content</code></b> (senão cada linha ocupa a tela toda).</td></tr>
+<tr><td><b>ModeloDeLinha.java</b><br><small>New → Java Class</small></td><td><code>extends RecyclerView.ViewHolder</code>. No construtor: um <code>findViewById</code> para cada TextView da linha.</td></tr>
+<tr><td><b>AdaptadorObjeto.java</b><br><small>New → Java Class</small></td><td><code>extends RecyclerView.Adapter&lt;ModeloDeLinha&gt;</code> e 3 métodos: <b>onCreateViewHolder</b> (infla o XML da linha), <b>onBindViewHolder</b> (<code>setText</code> com <code>dados.get(position)</code> + Toast no click), <b>getItemCount</b> (<code>return dados.size();</code>).</td></tr>
+<tr><td><b>Tela nova</b> (Activity)<br><small>New → Activity → Empty Views Activity</small></td><td>Cria o .java + o .xml + registra no Manifest sozinho. No <code>onCreate</code>: um <code>findViewById</code> para cada View e o <code>setOnClickListener</code> dos botões.</td></tr>
+</table>
+
+<div class="cols"><div>
+<h2>4. Trechos que mais caem</h2>
+<pre>// abrir outra tela enviando dados
+Intent it = new Intent(this, MainActivityExibeInfo.class);
+it.putExtra("nome", etNome.getText().toString());
+startActivity(it);
+// na outra tela
+String nome = getIntent().getStringExtra("nome");
+// lembrar login
+SharedPreferences sp = getSharedPreferences("sessao", MODE_PRIVATE);
+sp.edit().putBoolean("logado", true).apply();
+// sair
+sp.edit().clear().apply();
+// campo vazio
+if (nome.isEmpty()) { etNome.setError("Preencha"); return; }</pre>
+</div><div>
+<h2>5. Ordem na prova</h2>
+<ol>
+<li>Abrir projeto inicial → rodar uma vez (▶ verde).</li>
+<li>Classe → modelo_de_linha → ModeloDeLinha → Adaptador.</li>
+<li>Inicial Logada: lista + <code>btFiltrar</code> + Sair. <b>Rodar.</b></li>
+<li>Login lembrado. <b>Rodar.</b></li>
+<li>Tela Cadastro (Spinner) → tela Exibe. <b>Rodar.</b></li>
+<li>Ancorar tudo → <b>File → Export → Export to Zip File</b>.</li>
+</ol>
+<div class="box"><b>Atalhos salva-vidas</b><br>
+<b class="k">Alt+Enter</b> em palavra vermelha = importa/corrige<br>
+<b class="k">Alt+Insert</b> = gera construtor/getters/setters<br>
+<b class="k">Ctrl+Shift+R</b> = trocar texto em todo o projeto<br>
+App fechou sozinho? Aba <b>Logcat</b> → procure a linha vermelha <code>Caused by</code> (quase sempre um id que não existe no XML).</div>
+</div></div>
+</body></html>
