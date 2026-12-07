@@ -18,7 +18,7 @@ pre{background:#f6f8f6;border:1px solid #cfd8cf;padding:4px 7px;margin:3px 0;whi
 .cols{display:flex;gap:10px}.cols>div{flex:1}
 .box{border:2px solid #c62828;background:#fff5f5;padding:4px 8px;border-radius:4px;margin-top:6px}
 b.k{background:#222;color:#fff;padding:0 4px;border-radius:3px;font-weight:600}
-@media print{body{zoom:.86}}</style></head><body>
+@media print{body{zoom:.8}}</style></head><body>
 
 <h1>COLA — Prova Desenvolvimento Mobile I</h1>
 <div class="sub">Só o essencial. Código completo: pasta <code>CODIGO_PRONTO_NA_ORDEM</code> (arquivos 01 a 15) — copie e troque <code>Flor</code>/<code>nome</code>/<code>cor</code> pelos nomes da prova. Detalhes: Seção 1 do GUIA.</div>
@@ -51,7 +51,7 @@ app:layout_constraintStart_toStartOf="parent"
 app:layout_constraintEnd_toEndOf="parent"</pre>
 Botão no rodapé:
 <pre>app:layout_constraintBottom_toBottomOf="parent"</pre>
-Toda View que o Java usa precisa de <code>android:id="@+id/..."</code>.
+Toda View que o Java usa precisa de <code>android:id="@+id/..."</code>.<table style="margin-top:4px"><tr><th>Tamanho</th><th>Quando usar</th></tr><tr><td><code>wrap_content</code></td><td>Tamanho do conteúdo. <b>Altura</b> de TextView/EditText; largura de títulos.</td></tr><tr><td><code>0dp</code> (match constraint)</td><td>Estica entre as âncoras. <b>Largura</b> de EditText e botão; RecyclerView (0dp nos dois, ancorado nos 4 lados).</td></tr><tr><td>fixo (<code>56dp</code>)</td><td>Tamanho exato: altura de botão, quadrado verde/vermelho.</td></tr><tr><td><code>match_parent</code></td><td>Só na raiz da tela. Dentro do ConstraintLayout use 0dp.</td></tr></table>
 </div></div>
 
 <h2>3. O que escrever em cada arquivo</h2>
