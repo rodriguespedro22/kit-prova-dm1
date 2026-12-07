@@ -1,4 +1,4 @@
-Arquivos do projeto resolvido (classe Flor), numerados na ORDEM da receita (Secao 4 do guia).
+Arquivos do projeto resolvido (classe Flor), numerados na ORDEM da receita (Secao 1 do guia).
 Na prova: crie o arquivo com o MESMO nome no Android Studio (sem o numero na frente),
 cole o conteudo e troque Flor/nome/anoDescoberta/cor pelos atributos da classe da prova.
 

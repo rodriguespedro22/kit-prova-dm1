@@ -7,7 +7,7 @@
 Extraia em uma pasta **sem acentos e sem espaços** (ex.: `C:\prova`).
 
 ## Abra primeiro: `00_ABRIR_NA_PROVA/`
-- `GUIA_PROVA_DM1.pdf` — guia completo (Seção 4 = receita passo a passo)
+- `GUIA_PROVA_DM1.pdf` — guia completo (Seção 1 = receita passo a passo, logo depois do mapa)
 - `CODIGO_PRONTO_NA_ORDEM/` — todos os arquivos prontos, numerados na ordem
 - `00_LEIA_PRIMEIRO.txt` — o que fazer antes da internet cair
 

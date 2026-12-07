@@ -13,7 +13,7 @@ ANTES DAS 19:30 (ainda com internet):
   6. Se o Gradle reclamar de JDK: Settings > Build Tools > Gradle > Gradle JDK = 17 ou 21.
 
 O QUE TEM AQUI:
-  GUIA_PROVA_DM1.pdf / .html  -> GUIA COMPLETO (comece pela Secao 4 - Receita)
+  GUIA_PROVA_DM1.pdf / .html  -> GUIA COMPLETO (comece pela Secao 1 - Receita, logo depois do mapa)
   01_codigo_inicial_prova     -> codigo inicial liberado pelo professor (igual ao dos simulados)
   02_PROJETO_RESOLVIDO_MODELO -> projeto com TUDO pronto (classe Flor): lista, filtro, Toast,
                                  cadastro com Spinner, tela de exibicao verde/vermelho,

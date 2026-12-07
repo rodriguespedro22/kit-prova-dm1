@@ -10,7 +10,7 @@
   h2 { font-size: 15pt; color: #fff; background: #2e7d32; padding: 6px 10px; border-radius: 4px; margin: 22px 0 10px; page-break-after: avoid; }
   h3 { font-size: 12pt; color: #1b5e20; border-bottom: 2px solid #a5d6a7; padding-bottom: 2px; margin: 16px 0 6px; page-break-after: avoid; }
   h4 { font-size: 10.5pt; margin: 10px 0 4px; page-break-after: avoid; }
-  pre { background: #f6f8fa; border: 1px solid #d0d7de; border-left: 4px solid #43a047; border-radius: 4px; padding: 8px 10px; font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; line-height: 1.35; white-space: pre-wrap; word-break: break-word; }
+  pre { background: #f6f8fa; border: 1px solid #d0d7de; border-left: 4px solid #43a047; border-radius: 4px; padding: 8px 10px; font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
   code { font-family: Consolas, monospace; background: #eef3ee; padding: 0 3px; border-radius: 3px; font-size: 9pt; }
   pre code { background: none; padding: 0; }
   .box { border-radius: 6px; padding: 8px 12px; margin: 10px 0; page-break-inside: avoid; }
@@ -33,18 +33,18 @@
   a.topo { float: right; font-size: 8.5pt; color: #e8f5e9; font-weight: normal; margin-top: 3px; }
   table.mapa td { font-size: 10pt; line-height: 1.75; }
   table.mapa th { background: #2e7d32; color: #fff; }
-  .fluxo { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 6px; }
-  .tela { border: 2px solid #81c784; border-radius: 8px; padding: 6px 7px; text-align: center; font-size: 8.5pt; width: 112px; background: #fff; }
-  .tela small { color: #555; font-size: 7pt; } .tela span { color: #2e7d32; font-size: 7.5pt; }
+  .fluxo { display: flex; align-items: stretch; justify-content: center; gap: 4px; margin-top: 6px; }
+  .tela { border: 2px solid #81c784; border-radius: 8px; padding: 6px 7px; text-align: center; font-size: 9pt; width: 118px; background: #fff; }
+  .tela small { color: #444; font-size: 8.5pt; display:block; word-break: break-word; } .tela span { color: #1b5e20; font-size: 8.5pt; }
   .tela.destaque { background: #e8f5e9; border-color: #2e7d32; }
-  .seta { font-size: 16pt; color: #2e7d32; }
+  .seta { font-size: 16pt; color: #2e7d32; align-self: center; }
   .mock { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; page-break-inside: avoid; }
-  .arvore { background: #2b2d30; color: #dfe1e5; font-family: "Segoe UI", sans-serif; font-size: 8.3pt; padding: 6px 8px; border-radius: 6px; width: 50%; line-height: 1.6; }
+  .arvore { background: #2b2d30; color: #dfe1e5; font-family: "Segoe UI", sans-serif; font-size: 8.5pt; padding: 6px 8px; border-radius: 6px; width: 50%; line-height: 1.6; }
   .arvore .tt { color: #aaa; border-bottom: 1px solid #444; margin-bottom: 3px; }
   .arvore .sel { background: #2e436e; } .arvore .sel2 { background: #3d3a2a; }
-  .click { color: #ffca28; font-weight: bold; } .nao { color: #ef5350; font-weight: bold; }
+  .click { color: #ffca28; font-weight: bold; } .nao { color: #ff8a80; font-weight: bold; }
   .menus { display: flex; gap: 3px; width: 50%; }
-  .menu { background: #2b2d30; color: #dfe1e5; font-size: 8pt; border: 1px solid #555; border-radius: 4px; padding: 3px 0; flex: 1; line-height: 1.7; }
+  .menu { background: #2b2d30; color: #dfe1e5; font-size: 8.5pt; border: 1px solid #555; border-radius: 4px; padding: 3px 0; flex: 1; line-height: 1.7; }
   .menu div { padding: 0 6px; } .menu .hi { background: #2e436e; color: #fff; font-weight: bold; } .menu .hi2 { background: #3d3a2a; color: #fff; font-weight: bold; }
   img.print { display: block; max-width: 92%; margin: 6px auto 2px; border: 1px solid #bbb; border-radius: 4px; page-break-inside: avoid; }
   .legenda { text-align: center; font-size: 8.5pt; color: #555; margin-top: 2px; }
@@ -61,7 +61,7 @@
     <ol>
       <li>A <b>página 2 (MAPA)</b> tem tudo clicável: clique no que você precisa.</li>
       <li>No leitor de PDF, abra o <b>painel de marcadores</b> (ícone de lista à esquerda) para pular entre seções.</li>
-      <li>Ordem na prova: <b>Seção 4 (Receita)</b> → para cada passo, clique no link e copie o código.</li>
+      <li>Ordem na prova: <b>Seção 1 (Receita, logo depois do mapa)</b> → para cada passo, clique no link e copie o código.</li>
       <li>Toda seção tem <b>"↑ voltar ao mapa"</b> no título.</li>
     </ol>
   </div>
@@ -71,26 +71,26 @@
 <table class="mapa">
 <tr><th style="width:50%">Antes da prova</th><th>Na hora de criar coisas</th></tr>
 <tr><td>
- <a href="#s1">✅ Checklist dos 30 min (internet)</a><br>
- <a href="#s2">📋 O que a prova pede e como é avaliada</a><br>
- <a href="#s3-1">📂 Abrir o projeto da prova</a><br>
- <a href="#s3-5">▶️ Rodar no emulador / ver erros</a><br>
- <a href="#s2-entrega">📦 Como ENTREGAR (Export to Zip)</a>
+ <a href="#s2">Checklist dos 30 min (internet)</a><br>
+ <a href="#s3">O que a prova pede e como é avaliada</a><br>
+ <a href="#s4-1">Abrir o projeto da prova</a><br>
+ <a href="#s4-5">Rodar no emulador / ver erros</a><br>
+ <a href="#s3-entrega">Como ENTREGAR (Export to Zip)</a>
 </td><td>
- <a href="#s3-3"><b>🆕 CRIAR ARQUIVOS (com imagens)</b></a><br>
+ <a href="#s4-3"><b>CRIAR ARQUIVOS (com imagens)</b></a><br>
  &nbsp;&nbsp;<a href="#criar-classe">• criar uma CLASSE Java</a><br>
  &nbsp;&nbsp;<a href="#criar-activity">• criar uma TELA (Activity)</a><br>
  &nbsp;&nbsp;<a href="#criar-layout">• criar o MODELO DE LINHA (XML)</a><br>
  &nbsp;&nbsp;<a href="#criar-view">• colocar Views na tela e ANCORAR</a><br>
- <a href="#s7">📐 Ancorar e estilizar layouts</a>
+ <a href="#s7">Ancorar e estilizar layouts</a>
 </td></tr>
 <tr><th>Fazendo a prova (siga a ordem)</th><th>Código pronto por requisito</th></tr>
 <tr><td>
- <a href="#s4"><b>🧭 RECEITA passo a passo</b></a><br>
- <a href="#s4">• tabela "troque Flor pela classe da prova"</a><br>
- <a href="#s8"><b>🛟 Deu erro? Erros comuns</b></a><br>
- <a href="#s3-6">⌨️ Atalhos (Alt+Enter importa!)</a><br>
- <a href="#s9">📖 Teoria rápida</a>
+ <a href="#s1"><b>RECEITA passo a passo</b></a><br>
+ <a href="#s1">• tabela "troque Flor pela classe da prova"</a><br>
+ <a href="#s8"><b>Deu erro? Erros comuns</b></a><br>
+ <a href="#s4-6">Atalhos (Alt+Enter importa!)</a><br>
+ <a href="#s9">Teoria rápida</a>
 </td><td>
  <a href="#s5-1">Classe do objeto</a> · <a href="#s5-2">modelo_de_linha.xml</a> · <a href="#s5-3">ModeloDeLinha</a><br>
  <a href="#s5-4">Adaptador + Toast no click</a><br>
@@ -110,10 +110,41 @@
  <div class="tela"><b>Cadastro</b><br><small>MainActivityCadastrarObjeto</small><br><span>Spinner + Salvar</span></div><div class="seta">→</div>
  <div class="tela"><b>Exibe Info</b><br><small>MainActivityExibeInfo</small><br><span>verde/vermelho + voltar</span></div>
 </div>
-<p style="text-align:center;margin-top:4px"><small>A lista da Inicial Logada usa 4 arquivos: <b>Flor.java</b> (dados) + <b>modelo_de_linha.xml</b> (visual da linha) + <b>ModeloDeLinha.java</b> (liga o XML) + <b>AdaptadorObjeto.java</b> (coloca os dados nas linhas).</small></p>
+<p style="text-align:center;margin-top:6px">A lista da Inicial Logada usa 4 arquivos: <b>Flor.java</b> (dados) + <b>modelo_de_linha.xml</b> (visual da linha) + <b>ModeloDeLinha.java</b> (liga o XML) + <b>AdaptadorObjeto.java</b> (coloca os dados nas linhas).</p>
 
 <!-- ================================================================== -->
-<h2 id="s1">1. Checklist dos 30 minutos (antes da internet cair) <a class="topo" href="#mapa">↑ voltar ao mapa</a></h2>
+<h2 class="quebra" id="s1">1. RECEITA — comece por aqui (serve para qualquer classe) <a class="topo" href="#mapa">↑ voltar ao mapa</a></h2>
+<div class="box info">
+Exemplo usado aqui: classe <code>Flor</code> (id, nome, anoDescoberta, cor via Spinner). Se a prova trouxer, por exemplo, <code>Livro { id, titulo, paginas, genero (Spinner) }</code>, faça a troca:
+<table>
+<tr><th>No modelo (Flor)</th><th>Na prova (exemplo Livro)</th></tr>
+<tr><td><code>Flor</code>, <code>minhasFlores</code>, <code>criaFlores()</code></td><td><code>Livro</code>, <code>meusLivros</code>, <code>criaLivros()</code></td></tr>
+<tr><td><code>nome</code> (String, EditText text)</td><td><code>titulo</code> (String, EditText text)</td></tr>
+<tr><td><code>anoDescoberta</code> (int, EditText number)</td><td><code>paginas</code> (int, EditText number)</td></tr>
+<tr><td><code>cor</code> (String, Spinner)</td><td><code>genero</code> (String, Spinner)</td></tr>
+</table>
+</div>
+
+<h3>Ordem recomendada (faça e TESTE cada passo antes de seguir)</h3>
+<ol>
+  <li><b>Abra o projeto inicial</b> e rode-o uma vez (<a href="#s4-1">Seção 4.1</a>).</li>
+  <li><b>Crie a classe do objeto</b> (New → Java Class) e copie os atributos do enunciado. → <a href="#s5-1">5.1</a></li>
+  <li><b>Crie <code>modelo_de_linha.xml</code></b> com 2 TextViews (altura da raiz = wrap_content). → <a href="#s5-2">5.2</a></li>
+  <li><b>Crie <code>ModeloDeLinha.java</code></b> (ViewHolder). → <a href="#s5-3">5.3</a></li>
+  <li><b>Crie <code>AdaptadorObjeto.java</code></b> (com o Toast no click). → <a href="#s5-4">5.4</a></li>
+  <li><b>No layout da Inicial Logada, ADICIONE o botão Filtrar</b> (id <code>btFiltrar</code>). O código inicial não tem esse botão e o app fecha sem ele! Adicione também os botões Sair (e Perfil, se pedir). → <a href="#s5-5">5.5</a></li>
+  <li><b>Complete <code>MainActivityInicialLogado</code></b>: 4 objetos, adaptador, RecyclerView, filtro, abrir cadastro, Sair. → <a href="#s5-5">5.5</a> · <b>Rode e teste.</b></li>
+  <li><b>Login + lembrar login + sair</b> (SharedPreferences) em Login, MainActivity e Inicial. → <a href="#s5-8">5.8</a> · <b>Teste</b>: logar, fechar o app, abrir de novo (tem que cair na lista), clicar Sair.</li>
+  <li><b>Crie a tela de cadastro</b> (New → Activity → Empty Views Activity) com EditTexts + Spinner + Salvar. → <a href="#s5-6">5.6</a></li>
+  <li><b>Crie a tela que recebe/exibe</b> (se pedir), com a View verde/vermelha e o botão voltar. → <a href="#s5-7">5.7</a></li>
+  <li>Se pedir <b>Perfil do usuário</b> → <a href="#s5-9">5.9</a>.</li>
+  <li><b>Revise o layout</b>: nenhuma View com aviso vermelho na Component Tree (todas ancoradas).</li>
+  <li><b>Teste tudo</b> no emulador e entregue (File → Export → Export to Zip File).</li>
+</ol>
+<div class="box dica"><b>Atalho:</b> o projeto <code>02_PROJETO_RESOLVIDO_MODELO</code> do kit já faz TUDO isso com a classe Flor e compila. Se faltar tempo, copie os arquivos dele para o projeto da prova e use <span class="k">Ctrl+Shift+R</span> para trocar <code>Flor</code>, <code>nome</code>, <code>cor</code> etc. Também dá para abrir o resolvido direto e só trocar a classe. Lembre de copiar também os XML de <code>res/layout</code> e as linhas novas do <code>AndroidManifest.xml</code>.</div>
+
+<!-- ================================================================== -->
+<h2 id="s2">2. Checklist dos 30 minutos (antes da internet cair) <a class="topo" href="#mapa">↑ voltar ao mapa</a></h2>
 <div class="box alerta">
   <b>A internet é cortada no início da prova (19:30).</b> Tudo que você precisar tem que estar no computador antes disso.
 </div>
@@ -134,24 +165,24 @@
 </table>
 
 <!-- ================================================================== -->
-<h2 id="s2">2. O que a prova deve pedir e como é avaliada <a class="topo" href="#mapa">↑ voltar ao mapa</a></h2>
+<h2 id="s3">3. O que a prova deve pedir e como é avaliada <a class="topo" href="#mapa">↑ voltar ao mapa</a></h2>
 <p>Os dois simulados usaram <b>exatamente o mesmo código inicial</b> que foi liberado para a prova (app "Modelo De Prova" com Tela inicial, Login e Inicial Logado). A prova vai ser muito parecida, provavelmente com <b>outra classe</b> (outros atributos, outro Spinner).</p>
 
 <table>
 <tr><th>Requisito (apareceu nos simulados)</th><th>Sim. 1</th><th>Sim. 2</th><th>Onde está neste guia</th></tr>
-<tr><td>Lista (RecyclerView) na Inicial Logada usando a classe</td><td>✔</td><td>✔</td><td>5.2 – 5.5</td></tr>
-<tr><td>Filtro pela descrição/nome</td><td>✔</td><td>✔</td><td>5.5</td></tr>
-<tr><td>Linha mostra ≥ 2 informações da classe</td><td>✔</td><td>✔</td><td>5.2 / 5.4</td></tr>
-<tr><td>≥ 4 objetos de exemplo</td><td>✔</td><td>✔</td><td>5.5</td></tr>
-<tr><td>Click no item → Toast com uma informação</td><td></td><td>✔</td><td>5.4</td></tr>
-<tr><td>Tela de cadastro (com Spinner para um atributo)</td><td>✔</td><td>✔</td><td>5.6</td></tr>
-<tr><td>Todos os campos obrigatórios (setError) e voltar à lista</td><td>✔</td><td></td><td>5.6 (bloco de validação)</td></tr>
-<tr><td>Salvar → enviar dados (Intent) para outra tela que exibe em TextView</td><td></td><td>✔</td><td>5.6 + 5.7</td></tr>
-<tr><td>View verde/vermelha (todos preenchidos ou não)</td><td></td><td>✔</td><td>5.7</td></tr>
-<tr><td>Botão voltar para a lista</td><td></td><td>✔</td><td>5.7</td></tr>
-<tr><td>Tela de perfil: exibir e editar e-mail e senha do login</td><td>✔</td><td></td><td>5.9</td></tr>
-<tr><td>Após login, sempre abrir na Inicial Logada até sair (lembrar login)</td><td></td><td>✔</td><td>5.8</td></tr>
-<tr><td>Sair (deslogar) apagando tudo que foi armazenado</td><td>✔</td><td>✔</td><td>5.8</td></tr>
+<tr><td>Lista (RecyclerView) na Inicial Logada usando a classe</td><td>sim</td><td>sim</td><td>5.2 – 5.5</td></tr>
+<tr><td>Filtro pela descrição/nome</td><td>sim</td><td>sim</td><td>5.5</td></tr>
+<tr><td>Linha mostra ≥ 2 informações da classe</td><td>sim</td><td>sim</td><td>5.2 / 5.4</td></tr>
+<tr><td>≥ 4 objetos de exemplo</td><td>sim</td><td>sim</td><td>5.5</td></tr>
+<tr><td>Click no item → Toast com uma informação</td><td></td><td>sim</td><td>5.4</td></tr>
+<tr><td>Tela de cadastro (com Spinner para um atributo)</td><td>sim</td><td>sim</td><td>5.6</td></tr>
+<tr><td>Todos os campos obrigatórios (setError) e voltar à lista</td><td>sim</td><td></td><td>5.6 (bloco de validação)</td></tr>
+<tr><td>Salvar → enviar dados (Intent) para outra tela que exibe em TextView</td><td></td><td>sim</td><td>5.6 + 5.7</td></tr>
+<tr><td>View verde/vermelha (todos preenchidos ou não)</td><td></td><td>sim</td><td>5.7</td></tr>
+<tr><td>Botão voltar para a lista</td><td></td><td>sim</td><td>5.7</td></tr>
+<tr><td>Tela de perfil: exibir e editar e-mail e senha do login</td><td>sim</td><td></td><td>5.9</td></tr>
+<tr><td>Após login, sempre abrir na Inicial Logada até sair (lembrar login)</td><td></td><td>sim</td><td>5.8</td></tr>
+<tr><td>Sair (deslogar) apagando tudo que foi armazenado</td><td>sim</td><td>sim</td><td>5.8</td></tr>
 </table>
 
 <h3>Critérios de avaliação (do enunciado)</h3>
@@ -161,7 +192,7 @@
   <li><b>Qualidade do código:</b> organizado (classe do objeto, adaptador e modelo de linha separados), nomes claros e APIs usadas do jeito certo.</li>
 </ul>
 
-<h3 id="s2-entrega">Como entregar</h3>
+<h3 id="s3-entrega">Como entregar</h3>
 <div class="box alerta">
 <b>File → Export → Export to Zip File…</b> → salve → envie o .zip na tarefa "Entrega da prova" do Moodle (vence às 21:15).<br>
 O enunciado do simulado fala em <i>Manage IDE Settings → Export</i>, mas isso exporta as <u>configurações da IDE</u>, não o seu código. O certo é <b>File → Export → Export to Zip File</b>. Na dúvida, compacte a pasta do projeto inteira pelo Windows (botão direito → Compactar).
@@ -169,9 +200,9 @@ O enunciado do simulado fala em <i>Manage IDE Settings → Export</i>, mas isso 
 <p>Consulta ao professor: você tem direito a <b>um único auxílio pontual</b> com uma exceção (erro) que não conseguir resolver. Guarde para um crash que você não entende.</p>
 
 <!-- ================================================================== -->
-<h2 class="quebra" id="s3">3. Android Studio do zero <a class="topo" href="#mapa">↑ voltar ao mapa</a></h2>
+<h2 class="quebra" id="s4">4. Android Studio do zero <a class="topo" href="#mapa">↑ voltar ao mapa</a></h2>
 
-<h3 id="s3-1">3.1 Abrir o projeto da prova</h3>
+<h3 id="s4-1">4.1 Abrir o projeto da prova</h3>
 <ol>
   <li>Extraia o .zip. Caminho <b>sem acentos/espaços</b> (acento no caminho quebra o build).</li>
   <li>Android Studio → <b>File → Open</b> → escolha a pasta que contém <code>settings.gradle.kts</code> → OK → <b>Trust Project</b>.</li>
@@ -179,7 +210,7 @@ O enunciado do simulado fala em <i>Manage IDE Settings → Export</i>, mas isso 
   <li>No painel da esquerda, selecione a visão <b>Android</b> (lista no topo do painel "Project").</li>
 </ol>
 
-<h3 id="s3-2">3.2 Onde fica cada coisa (visão "Android")</h3>
+<h3 id="s4-2">4.2 Onde fica cada coisa (visão "Android")</h3>
 <table>
 <tr><th>Pasta / arquivo</th><th>Para que serve</th></tr>
 <tr><td><code>app/manifests/AndroidManifest.xml</code></td><td>Lista todas as telas (Activities) do app e define qual abre primeiro (a que tem o <code>intent-filter</code> MAIN/LAUNCHER). <b>Toda Activity precisa estar aqui.</b></td></tr>
@@ -190,30 +221,30 @@ O enunciado do simulado fala em <i>Manage IDE Settings → Export</i>, mas isso 
 <tr><td><code>Gradle Scripts/build.gradle.kts (Module :app)</code></td><td>Dependências (bibliotecas). Só mexa se precisar do Room.</td></tr>
 </table>
 
-<h3 id="s3-3">3.3 CRIAR ARQUIVOS — passo a passo com imagens</h3>
+<h3 id="s4-3">4.3 CRIAR ARQUIVOS — passo a passo com imagens</h3>
 <div class="box info">Regra de ouro: <b>tudo que é Java</b> nasce clicando com o <b>botão direito no pacote</b> <code>com.example.modeloprovadm1</code> (dentro de <code>app/java</code>). <b>Tudo que é tela/linha em XML</b> nasce em <code>app/res/layout</code>.</div>
 
 <div class="mock">
  <div class="arvore">
   <div class="tt">Project ▾ <b>Android</b></div>
-  <div>📁 app</div>
-  <div style="padding-left:14px">📁 manifests</div>
-  <div style="padding-left:28px">📄 AndroidManifest.xml</div>
-  <div style="padding-left:14px">📁 java</div>
-  <div style="padding-left:28px" class="sel">📦 com.example.modeloprovadm1 <span class="click">← botão DIREITO aqui</span></div>
-  <div style="padding-left:42px">Ⓒ MainActivity</div>
-  <div style="padding-left:42px">Ⓒ MainActivityLogin</div>
-  <div style="padding-left:28px">📦 com.example... (androidTest) <span class="nao">✗ não</span></div>
-  <div style="padding-left:14px">📁 res</div>
-  <div style="padding-left:28px">📁 drawable</div>
-  <div style="padding-left:28px" class="sel2">📁 layout <span class="click">← botão DIREITO aqui para XML</span></div>
-  <div style="padding-left:28px">📁 values</div>
-  <div>🐘 Gradle Scripts</div>
+  <div>app</div>
+  <div style="padding-left:14px">manifests</div>
+  <div style="padding-left:28px">AndroidManifest.xml</div>
+  <div style="padding-left:14px">java</div>
+  <div style="padding-left:28px" class="sel">com.example.modeloprovadm1 <span class="click">← botão DIREITO aqui</span></div>
+  <div style="padding-left:42px">MainActivity</div>
+  <div style="padding-left:42px">MainActivityLogin</div>
+  <div style="padding-left:28px">com.example... (androidTest) <span class="nao">não</span></div>
+  <div style="padding-left:14px">res</div>
+  <div style="padding-left:28px">drawable</div>
+  <div style="padding-left:28px" class="sel2">layout <span class="click">← botão DIREITO aqui para XML</span></div>
+  <div style="padding-left:28px">values</div>
+  <div>Gradle Scripts</div>
  </div>
  <div class="menus">
   <div class="menu"><div class="hi">New ▸</div><div>Cut</div><div>Copy</div><div>Paste</div><div>Find Usages</div><div>Refactor ▸</div></div>
   <div class="menu"><div class="hi">Java Class</div><div>Kotlin Class/File</div><div>…</div><div class="hi">Activity ▸</div><div>Fragment ▸</div><div>Folder ▸</div><div>…</div><div class="hi2">Layout Resource File <small>(em res/layout)</small></div></div>
-  <div class="menu"><div>Gallery…</div><div>Basic Views Activity</div><div class="hi">Empty Views Activity</div><div>Empty Activity <small class="nao">✗ (Compose)</small></div><div>Login Views Activity</div></div>
+  <div class="menu"><div>Gallery…</div><div>Basic Views Activity</div><div class="hi">Empty Views Activity</div><div>Empty Activity <small class="nao">(Compose)</small></div><div>Login Views Activity</div></div>
  </div>
 </div>
 <p class="legenda">Ilustração do menu de contexto (botão direito). Os nomes dos itens são os mesmos do Android Studio.</p>
@@ -263,17 +294,17 @@ public class Livro {                   // nome do arquivo = nome da classe (Livr
 <p class="legenda">Print da apostila: painel de constraints. (1) proporção · (2) constraint lateral (bolinha azul) · (3) modo de tamanho · (4) margem em dp · (5) bias (posição). <b>match_constraint = 0dp</b>.</p>
 <div class="box alerta">Não use "Empty Activity", não crie classes no pacote <code>(androidTest)</code> ou <code>(test)</code>, e não coloque acento nem espaço em nome de arquivo.</div>
 
-<h3 id="s3-4">3.4 Editor de layout (XML)</h3>
+<h3 id="s4-4">4.4 Editor de layout (XML)</h3>
 <ul>
   <li>No topo direito do XML: <b>Code</b> (só texto) · <b>Split</b> (texto + preview) · <b>Design</b> (arrastar e soltar). Use <b>Split</b>.</li>
   <li><b>Palette</b> (esquerda): arraste TextView, Button, EditText (Plain Text, Number, E-mail, Password), Spinner, RecyclerView, CheckBox, RadioGroup…</li>
-  <li><b>Component Tree</b>: hierarquia das Views. Um <b>⚠ ou ❗ vermelho</b> ao lado de uma View = <b>sem constraint</b>, ou seja, não ancorada (perde ponto!).</li>
+  <li><b>Component Tree</b>: hierarquia das Views. Um <b>ícone de alerta amarelo ou vermelho</b> ao lado de uma View = <b>sem constraint</b>, ou seja, não ancorada (perde ponto!).</li>
   <li><b>Attributes</b> (direita): <code>id</code>, <code>text</code>, <code>hint</code>, <code>inputType</code>, <code>layout_width/height</code>, <code>onClick</code>, cor (<code>backgroundTint</code>), tamanho do texto…</li>
   <li><b>Ancorar</b>: no modo Design, arraste a bolinha de cada lado da View até a borda da tela ou até outra View. Ou use o botão <b>"Infer Constraints"</b> (varinha mágica) e depois confira.</li>
   <li><b>Sempre dê um <code>id</code> com nome bom</b> (<code>etNome</code>, <code>btSalvar</code>, <code>tvCor</code>). É por ele que o Java encontra a View.</li>
 </ul>
 
-<h3 id="s3-5">3.5 Rodar e ver erros</h3>
+<h3 id="s4-5">4.5 Rodar e ver erros</h3>
 <ul>
   <li>Escolha o dispositivo na barra superior e clique em <b>▶ Run</b> (<span class="k">Shift+F10</span>).</li>
   <li>Sem emulador? <b>Device Manager</b> (ícone de celular na lateral direita) → <b>+ / Create Virtual Device</b> → Pixel → imagem do sistema (precisa baixar com internet!).</li>
@@ -281,7 +312,7 @@ public class Livro {                   // nome do arquivo = nome da classe (Livr
   <li>Erro de compilação aparece na aba <b>Build</b> (texto vermelho, clicável).</li>
 </ul>
 
-<h3 id="s3-6">3.6 Atalhos que salvam tempo</h3>
+<h3 id="s4-6">4.6 Atalhos que salvam tempo</h3>
 <table>
 <tr><td><span class="k">Alt+Enter</span></td><td>Corrige o erro sob o cursor: <b>importa a classe</b> (ex.: Toast, Intent), cria o método etc.</td></tr>
 <tr><td><span class="k">Ctrl+Space</span></td><td>Autocompletar.</td></tr>
@@ -293,44 +324,13 @@ public class Livro {                   // nome do arquivo = nome da classe (Livr
 <tr><td><span class="k">Ctrl+/</span></td><td>Comentar/descomentar linhas.</td></tr>
 </table>
 
-<h3 id="s3-7">3.7 Configuração (se algo der errado no build)</h3>
+<h3 id="s4-7">4.7 Configuração (se algo der errado no build)</h3>
 <ul>
   <li><b>JDK:</b> File → Settings → Build, Execution, Deployment → Build Tools → <b>Gradle</b> → <b>Gradle JDK</b>: escolha um <b>JDK 17 ou 21</b> (ex.: "jbr-21"). Com JDK 25 o Gradle 8.13 falha com uma mensagem estranha tipo "25.0.2".</li>
   <li><b>Sync manual:</b> ícone do elefante "Sync Project with Gradle Files" (ou File → Sync Project with Gradle Files).</li>
   <li><b>Limpar:</b> Build → Clean Project, depois Build → Rebuild Project.</li>
   <li><b>Coisas estranhas:</b> File → Invalidate Caches → Invalidate and Restart.</li>
 </ul>
-
-<!-- ================================================================== -->
-<h2 class="quebra" id="s4">4. RECEITA para a prova (adapte para qualquer classe) <a class="topo" href="#mapa">↑ voltar ao mapa</a></h2>
-<div class="box info">
-Exemplo usado aqui: classe <code>Flor</code> (id, nome, anoDescoberta, cor via Spinner). Se a prova trouxer, por exemplo, <code>Livro { id, titulo, paginas, genero (Spinner) }</code>, faça a troca:
-<table>
-<tr><th>No modelo (Flor)</th><th>Na prova (exemplo Livro)</th></tr>
-<tr><td><code>Flor</code>, <code>minhasFlores</code>, <code>criaFlores()</code></td><td><code>Livro</code>, <code>meusLivros</code>, <code>criaLivros()</code></td></tr>
-<tr><td><code>nome</code> (String, EditText text)</td><td><code>titulo</code> (String, EditText text)</td></tr>
-<tr><td><code>anoDescoberta</code> (int, EditText number)</td><td><code>paginas</code> (int, EditText number)</td></tr>
-<tr><td><code>cor</code> (String, Spinner)</td><td><code>genero</code> (String, Spinner)</td></tr>
-</table>
-</div>
-
-<h3>Ordem recomendada (faça e TESTE cada passo antes de seguir)</h3>
-<ol>
-  <li><b>Abra o projeto inicial</b> e rode-o uma vez (<a href="#s3-1">Seção 3.1</a>).</li>
-  <li><b>Crie a classe do objeto</b> (New → Java Class) e copie os atributos do enunciado. → <a href="#s5-1">5.1</a></li>
-  <li><b>Crie <code>modelo_de_linha.xml</code></b> com 2 TextViews (altura da raiz = wrap_content). → <a href="#s5-2">5.2</a></li>
-  <li><b>Crie <code>ModeloDeLinha.java</code></b> (ViewHolder). → <a href="#s5-3">5.3</a></li>
-  <li><b>Crie <code>AdaptadorObjeto.java</code></b> (com o Toast no click). → <a href="#s5-4">5.4</a></li>
-  <li><b>No layout da Inicial Logada, ADICIONE o botão Filtrar</b> (id <code>btFiltrar</code>). O código inicial não tem esse botão e o app fecha sem ele! Adicione também os botões Sair (e Perfil, se pedir). → <a href="#s5-5">5.5</a></li>
-  <li><b>Complete <code>MainActivityInicialLogado</code></b>: 4 objetos, adaptador, RecyclerView, filtro, abrir cadastro, Sair. → <a href="#s5-5">5.5</a> · <b>Rode e teste.</b></li>
-  <li><b>Login + lembrar login + sair</b> (SharedPreferences) em Login, MainActivity e Inicial. → <a href="#s5-8">5.8</a> · <b>Teste</b>: logar, fechar o app, abrir de novo (tem que cair na lista), clicar Sair.</li>
-  <li><b>Crie a tela de cadastro</b> (New → Activity → Empty Views Activity) com EditTexts + Spinner + Salvar. → <a href="#s5-6">5.6</a></li>
-  <li><b>Crie a tela que recebe/exibe</b> (se pedir), com a View verde/vermelha e o botão voltar. → <a href="#s5-7">5.7</a></li>
-  <li>Se pedir <b>Perfil do usuário</b> → <a href="#s5-9">5.9</a>.</li>
-  <li><b>Revise o layout</b>: nenhuma View com aviso vermelho na Component Tree (todas ancoradas).</li>
-  <li><b>Teste tudo</b> no emulador e entregue (File → Export → Export to Zip File).</li>
-</ol>
-<div class="box dica"><b>Atalho:</b> o projeto <code>02_PROJETO_RESOLVIDO_MODELO</code> do kit já faz TUDO isso com a classe Flor e compila. Se faltar tempo, copie os arquivos dele para o projeto da prova e use <span class="k">Ctrl+Shift+R</span> para trocar <code>Flor</code>, <code>nome</code>, <code>cor</code> etc. Também dá para abrir o resolvido direto e só trocar a classe. Lembre de copiar também os XML de <code>res/layout</code> e as linhas novas do <code>AndroidManifest.xml</code>.</div>
 
 <!-- ================================================================== -->
 <h2 class="quebra" id="s5">5. Código completo, peça por peça <a class="topo" href="#mapa">↑ voltar ao mapa</a></h2>
@@ -1583,7 +1583,7 @@ ivImagem.setOnClickListener(new View.OnClickListener() {
 <tr><td>"Cannot resolve symbol R"</td><td>Erro em algum XML (o R não é gerado)</td><td>Veja a aba Build, corrija o XML e faça Build → Rebuild</td></tr>
 <tr><td>Comparação de String não funciona</td><td>Usou <code>==</code></td><td>Use <code>texto.equals("x")</code> / <code>isEmpty()</code></td></tr>
 <tr><td>Views amontoadas no canto quando roda</td><td>Sem constraints</td><td>Ancore (Seção 7)</td></tr>
-<tr><td>Gradle: "25.0.2" / "Unsupported class file major version"</td><td>JDK muito novo</td><td>Gradle JDK = 17 ou 21 (<a href="#s3-7">Seção 3.7</a>)</td></tr>
+<tr><td>Gradle: "25.0.2" / "Unsupported class file major version"</td><td>JDK muito novo</td><td>Gradle JDK = 17 ou 21 (<a href="#s4-7">Seção 4.7</a>)</td></tr>
 <tr><td>Gradle sync falha sem internet</td><td>Dependências não baixadas</td><td>Sincronize ANTES das 19:30; se der, peça ajuda ao professor</td></tr>
 <tr><td>Sair não "desloga"</td><td>Faltou <code>apply()</code> ou o nome do arquivo de preferências é diferente</td><td>Use sempre o mesmo nome (<code>"sessao"</code>) e termine com <code>apply()</code></td></tr>
 <tr><td>Botão voltar do celular volta para o Login</td><td>Tela anterior não foi fechada</td><td><code>finish()</code> depois do <code>startActivity</code></td></tr>
